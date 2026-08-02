@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TuScript</title>
+</head>
+<body style="background:#111;color:white;text-align:center;font-family:Arial;padding:30px">
+    <h1>🔥 TuScript</h1>
+    <h2>Anime Expeditions Script</h2>
+
+    <textarea id="script" rows="10" cols="50" readonly>
+loadstring(game:HttpGet("https://nousigi.com/loader.lua"))() 
+    </textarea>
+
+    <br><br>
+
+    <button onclick="copyScript()">Copy Script</button>
+
+    <script>
+        function copyScript(){
+            navigator.clipboard.writeText(document.getElementById("script").value);
+            alert("Script copied!");
+        }
+    </script>
+</body>
+</html>
