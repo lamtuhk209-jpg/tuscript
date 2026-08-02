@@ -1,25 +1,289 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>TuScript</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>TuScript | Anime Expeditions</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+
+background:#0f1117;
+color:white;
+
+}
+
+.container{
+
+max-width:500px;
+margin:auto;
+padding:20px;
+
+}
+
+.logo{
+
+text-align:center;
+font-size:34px;
+font-weight:700;
+margin-top:15px;
+
+}
+
+.logo span{
+
+color:#4da3ff;
+
+}
+
+.game{
+
+margin-top:20px;
+background:#181b22;
+padding:20px;
+border-radius:18px;
+box-shadow:0 0 20px rgba(0,0,0,.4);
+
+}
+
+.game img{
+
+width:100%;
+border-radius:14px;
+
+}
+
+.title{
+
+font-size:30px;
+font-weight:700;
+margin-top:20px;
+
+}
+
+.update{
+
+margin-top:10px;
+color:#00ff7f;
+font-weight:600;
+
+}
+
+.list{
+
+margin-top:20px;
+line-height:35px;
+font-size:18px;
+
+}
+
+.btn{
+
+display:block;
+width:100%;
+padding:18px;
+margin-top:18px;
+text-align:center;
+text-decoration:none;
+border-radius:14px;
+font-size:20px;
+font-weight:bold;
+transition:.2s;
+
+}
+
+.btn:hover{
+
+transform:scale(1.03);
+
+}
+
+.delta{
+
+background:#2196F3;
+
+color:white;
+
+box-shadow:0 0 20px #2196F3;
+
+}
+
+.script{
+
+background:#ff4d6d;
+
+color:white;
+
+box-shadow:0 0 20px #ff4d6d;
+
+}
+
+.copy{
+
+background:#00c853;
+
+color:white;
+
+box-shadow:0 0 20px #00c853;
+border:none;
+cursor:pointer;
+
+}
+
+.box{
+
+background:#181b22;
+margin-top:25px;
+padding:18px;
+border-radius:15px;
+
+}
+
+.box h2{
+
+margin-bottom:10px;
+
+}
+
+pre{
+
+background:#0b0d12;
+padding:12px;
+border-radius:10px;
+overflow:auto;
+margin-top:10px;
+
+}
+
+footer{
+
+margin:40px 0;
+text-align:center;
+color:#888;
+
+}
+
+</style>
+
 </head>
-<body style="background:#111;color:white;text-align:center;font-family:Arial;padding:30px">
-    <h1>🔥 TuScript</h1>
-    <h2>Anime Expeditions Script</h2>
 
-    <textarea id="script" rows="10" cols="50" readonly>
-loadstring(game:HttpGet("https://nousigi.com/loader.lua"))() 
-    </textarea>
+<body>
 
-    <br><br>
+<div class="container">
 
-    <button onclick="copyScript()">Copy Script</button>
+<div class="logo">
 
-    <script>
-        function copyScript(){
-            navigator.clipboard.writeText(document.getElementById("script").value);
-            alert("Script copied!");
-        }
-    </script>
+🔥 <span>TuScript</span>
+
+</div>
+
+<div class="game">
+
+<img src="https://i.imgur.com/q7mJQ0l.jpeg">
+
+<div class="title">
+
+Anime Expeditions Script
+
+</div>
+
+<div class="update">
+
+🟢 Status : Working
+
+</div>
+
+<div class="list">
+
+✅ Auto Farm<br>
+
+✅ Auto Roll<br>
+
+✅ Auto Macro<br>
+
+✅ Auto Replay<br>
+
+✅ Delta Support
+
+</div>
+
+<a class="btn delta" href="https://deltaexploits.gg/" target="_blank">
+
+📥 DOWNLOAD DELTA
+
+</a>
+
+<a class="btn script" href="https://loot-link.com/" target="_blank">
+
+🚀 GET SCRIPT
+
+</a>
+
+<button class="btn copy" onclick="copyScript()">
+
+📋 COPY SCRIPT
+
+</button>
+
+</div>
+
+<div class="box">
+
+<h2>How To Use</h2>
+
+1. Install Delta<br>
+
+2. Click Get Script<br>
+
+3. Complete LootLabs<br>
+
+4. Copy Script<br>
+
+5. Execute
+
+</div>
+
+<div class="box">
+
+<h2>Script</h2>
+
+<pre id="script">loadstring(game:HttpGet("https://YOUR_SCRIPT"))()</pre>
+
+</div>
+
+<footer>
+
+© 2026 TuScript
+
+</footer>
+
+</div>
+
+<script>
+
+function copyScript(){
+
+let text=document.getElementById("script").innerText;
+
+navigator.clipboard.writeText(text);
+
+alert("Copied!");
+
+}
+
+</script>
+
 </body>
 </html>
