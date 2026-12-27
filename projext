@@ -1,0 +1,2570 @@
+-- Thay thế helper __set_list từ decompile nếu chạy độc lập
+local function __set_list(t, index, list)
+	for i, v in ipairs(list) do
+		t[index + i - 1] = v
+	end
+end
+
+local Quests = (function()
+	local v1 = {
+		["BanditQuest1"] = {
+			{ ["LevelReq"] = 0, ["Name"] = "Bandits", ["Task"] = { ["Bandit"] = 5 } },
+		},
+		["MarineQuest"] = {
+			{ ["LevelReq"] = 0, ["Name"] = "Trainees", ["Task"] = { ["Trainee"] = 5 } },
+		},
+	}
+	local v2 = {}
+	local v3 = { ["LevelReq"] = 20, ["Name"] = "Gorilla King", ["Task"] = { ["The Gorilla King"] = 1 } }
+	__set_list(v2, 1, {
+		{ ["LevelReq"] = 10, ["Name"] = "Monkeys", ["Task"] = { ["Monkey"] = 6 } },
+		{ ["LevelReq"] = 15, ["Name"] = "Gorillas", ["Task"] = { ["Gorilla"] = 8 } },
+		v3,
+	})
+	v1.JungleQuest = v2
+	v1.BuggyQuest1 = {
+		{ ["LevelReq"] = 30, ["Name"] = "Pirates", ["Task"] = { ["Pirate"] = 8 } },
+		{ ["LevelReq"] = 40, ["Name"] = "Brute", ["Task"] = { ["Brute"] = 8 } },
+		{ ["LevelReq"] = 55, ["Name"] = "Bobby", ["Task"] = { ["Bobby"] = 1 } },
+	}
+	v1.DesertQuest = {
+		{ ["LevelReq"] = 60, ["Name"] = "Desert Bandit", ["Task"] = { ["Desert Bandit"] = 8 } },
+		{ ["LevelReq"] = 75, ["Name"] = "Desert Officer", ["Task"] = { ["Desert Officer"] = 6 } },
+	}
+	v1.SnowQuest = {
+		{ ["LevelReq"] = 90, ["Name"] = "Snow Bandit", ["Task"] = { ["Snow Bandit"] = 7 } },
+		{ ["LevelReq"] = 100, ["Name"] = "Snowman", ["Task"] = { ["Snowman"] = 8 } },
+		{ ["LevelReq"] = 105, ["Name"] = "Yeti", ["Task"] = { ["Yeti"] = 1 } },
+	}
+	v1.MarineQuest2 = {
+		{ ["LevelReq"] = 120, ["Name"] = "Chief Petty Officer", ["Task"] = { ["Chief Petty Officer"] = 8 } },
+		{ ["LevelReq"] = 130, ["Name"] = "Vice Admiral", ["Task"] = { ["Vice Admiral"] = 1 } },
+	}
+	v1.SkyQuest = {
+		{ ["LevelReq"] = 150, ["Name"] = "Sky Bandit", ["Task"] = { ["Sky Bandit"] = 7 } },
+		{ ["LevelReq"] = 175, ["Name"] = "Dark Master", ["Task"] = { ["Dark Master"] = 8 } },
+	}
+	v1.ImpelQuest = {
+		{ ["LevelReq"] = 200, ["Name"] = "Warden", ["Task"] = { ["Warden"] = 1 } },
+		{ ["LevelReq"] = 225, ["Name"] = "Chief Warden", ["Task"] = { ["Chief Warden"] = 1 } },
+		{ ["LevelReq"] = 250, ["Name"] = "Swan", ["Task"] = { ["Swan"] = 1 } },
+	}
+	v1.ColosseumQuest = {
+		{ ["LevelReq"] = 250, ["Name"] = "Toga Warrior", ["Task"] = { ["Toga Warrior"] = 7 } },
+		{ ["LevelReq"] = 275, ["Name"] = "Gladiator", ["Task"] = { ["Gladiator"] = 8 } },
+	}
+	v1.MagmaQuest = {
+		{ ["LevelReq"] = 300, ["Name"] = "Mil. Soldier", ["Task"] = { ["Military Soldier"] = 7 } },
+		{ ["LevelReq"] = 325, ["Name"] = "Mil. Spy", ["Task"] = { ["Military Spy"] = 8 } },
+		{ ["LevelReq"] = 350, ["Name"] = "Magma Admiral", ["Task"] = { ["Magma Admiral"] = 1 } },
+	}
+	v1.FishmanQuest = {
+		{ ["LevelReq"] = 375, ["Name"] = "Fishman Warrior", ["Task"] = { ["Fishman Warrior"] = 8 } },
+		{ ["LevelReq"] = 400, ["Name"] = "Fishman Commando", ["Task"] = { ["Fishman Commando"] = 7 } },
+		{ ["LevelReq"] = 425, ["Name"] = "Fishman Lord", ["Task"] = { ["Fishman Lord"] = 1 } },
+	}
+	v1.SkyExp1Quest = {
+		{ ["LevelReq"] = 450, ["Name"] = "God's Guard", ["Task"] = { ["God's Guard"] = 7 } },
+		{ ["LevelReq"] = 475, ["Name"] = "Shanda", ["Task"] = { ["Shanda"] = 9 } },
+		{ ["LevelReq"] = 500, ["Name"] = "Wysper", ["Task"] = { ["Wysper"] = 1 } },
+	}
+	v1.SkyExp2Quest = {
+		{ ["LevelReq"] = 525, ["Name"] = "Royal Squad", ["Task"] = { ["Royal Squad"] = 8 } },
+		{ ["LevelReq"] = 550, ["Name"] = "Royal Soldier", ["Task"] = { ["Royal Soldier"] = 8 } },
+		{ ["LevelReq"] = 575, ["Name"] = "Thunder God", ["Task"] = { ["Thunder God"] = 1 } },
+	}
+	v1.FountainQuest = {
+		{ ["LevelReq"] = 625, ["Name"] = "Galley Pirate", ["Task"] = { ["Galley Pirate"] = 8 } },
+		{ ["LevelReq"] = 650, ["Name"] = "Galley Captain", ["Task"] = { ["Galley Captain"] = 9 } },
+		{ ["LevelReq"] = 675, ["Name"] = "Cyborg", ["Task"] = { ["Cyborg"] = 1 } },
+	}
+	v1.Area1Quest = {
+		{ ["LevelReq"] = 700, ["Name"] = "Raider", ["Task"] = { ["Raider"] = 8 } },
+		{ ["LevelReq"] = 725, ["Name"] = "Mercenary", ["Task"] = { ["Mercenary"] = 8 } },
+		{ ["LevelReq"] = 750, ["Name"] = "Diamond", ["Task"] = { ["Diamond"] = 1 } },
+	}
+	v1.Area2Quest = {
+		{ ["LevelReq"] = 775, ["Name"] = "Swan Pirate", ["Task"] = { ["Swan Pirate"] = 8 } },
+		{ ["LevelReq"] = 800, ["Name"] = "Factory Staff", ["Task"] = { ["Factory Staff"] = 8 } },
+		{ ["LevelReq"] = 850, ["Name"] = "Jeremy", ["Task"] = { ["Jeremy"] = 1 } },
+	}
+	v1.MarineQuest3 = {
+		{ ["LevelReq"] = 875, ["Name"] = "Marine Lieutenant", ["Task"] = { ["Marine Lieutenant"] = 8 } },
+		{ ["LevelReq"] = 900, ["Name"] = "Marine Captain", ["Task"] = { ["Marine Captain"] = 9 } },
+		{ ["LevelReq"] = 925, ["Name"] = "Orbitus", ["Task"] = { ["Orbitus"] = 1 } },
+	}
+	v1.ZombieQuest = {
+		{ ["LevelReq"] = 950, ["Name"] = "Zombie", ["Task"] = { ["Zombie"] = 8 } },
+		{ ["LevelReq"] = 975, ["Name"] = "Vampire", ["Task"] = { ["Vampire"] = 8 } },
+	}
+	v1.SnowMountainQuest = {
+		{ ["LevelReq"] = 1000, ["Name"] = "Snow Trooper", ["Task"] = { ["Snow Trooper"] = 8 } },
+		{ ["LevelReq"] = 1050, ["Name"] = "Winter Warrior", ["Task"] = { ["Winter Warrior"] = 9 } },
+	}
+	v1.IceSideQuest = {
+		{ ["LevelReq"] = 1100, ["Name"] = "Lab Subordinate", ["Task"] = { ["Lab Subordinate"] = 8 } },
+		{ ["LevelReq"] = 1125, ["Name"] = "Horned Warrior", ["Task"] = { ["Horned Warrior"] = 9 } },
+		{ ["LevelReq"] = 1150, ["Name"] = "Smoke Admiral", ["Task"] = { ["Smoke Admiral"] = 1 } },
+	}
+	v1.FireSideQuest = {
+		{ ["LevelReq"] = 1175, ["Name"] = "Magma Ninja", ["Task"] = { ["Magma Ninja"] = 8 } },
+		{ ["LevelReq"] = 1200, ["Name"] = "Lava Pirate", ["Task"] = { ["Lava Pirate"] = 8 } },
+	}
+	v1.ShipQuest1 = {
+		{ ["LevelReq"] = 1250, ["Name"] = "Ship Deckhand", ["Task"] = { ["Ship Deckhand"] = 8 } },
+		{ ["LevelReq"] = 1275, ["Name"] = "Ship Engineer", ["Task"] = { ["Ship Engineer"] = 8 } },
+	}
+	v1.ShipQuest2 = {
+		{ ["LevelReq"] = 1300, ["Name"] = "Ship Steward", ["Task"] = { ["Ship Steward"] = 8 } },
+		{ ["LevelReq"] = 1325, ["Name"] = "Ship Officer", ["Task"] = { ["Ship Officer"] = 8 } },
+	}
+	v1.FrostQuest = {
+		{ ["LevelReq"] = 1350, ["Name"] = "Arctic Warrior", ["Task"] = { ["Arctic Warrior"] = 8 } },
+		{ ["LevelReq"] = 1375, ["Name"] = "Snow Lurker", ["Task"] = { ["Snow Lurker"] = 8 } },
+		{ ["LevelReq"] = 1400, ["Name"] = "Ice Admiral", ["Task"] = { ["Awakened Ice Admiral"] = 1 } },
+	}
+	v1.ForgottenQuest = {
+		{ ["LevelReq"] = 1425, ["Name"] = "Sea Soldier", ["Task"] = { ["Sea Soldier"] = 8 } },
+		{ ["LevelReq"] = 1450, ["Name"] = "Water Fighter", ["Task"] = { ["Water Fighter"] = 8 } },
+		{ ["LevelReq"] = 1475, ["Name"] = "Tide Keeper", ["Task"] = { ["Tide Keeper"] = 1 } },
+	}
+	v1.PiratePortQuest = {
+		{ ["LevelReq"] = 1500, ["Name"] = "Pirate Millionaire", ["Task"] = { ["Pirate Millionaire"] = 8 } },
+		{ ["LevelReq"] = 1525, ["Name"] = "Pistol Billionaire", ["Task"] = { ["Pistol Billionaire"] = 8 } },
+		{ ["LevelReq"] = 1550, ["Name"] = "Stone", ["Task"] = { ["Stone"] = 1 } },
+	}
+	v1.DragonCrewQuest = {
+		{ ["LevelReq"] = 1575, ["Name"] = "Dragon Crew Warrior", ["Task"] = { ["Dragon Crew Warrior"] = 8 } },
+		{ ["LevelReq"] = 1600, ["Name"] = "Dragon Crew Archer", ["Task"] = { ["Dragon Crew Archer"] = 8 } },
+	}
+	v1.VenomCrewQuest = {
+		{ ["LevelReq"] = 1625, ["Name"] = "Hydra Enforcer", ["Task"] = { ["Hydra Enforcer"] = 8 } },
+		{ ["LevelReq"] = 1650, ["Name"] = "Venomous Assailant", ["Task"] = { ["Venomous Assailant"] = 8 } },
+		{ ["LevelReq"] = 1675, ["Name"] = "Hydra Leader", ["Task"] = { ["Hydra Leader"] = 1 } },
+	}
+	v1.MarineTreeIsland = {
+		{ ["LevelReq"] = 1700, ["Name"] = "Marine Commodore", ["Task"] = { ["Marine Commodore"] = 8 } },
+		{ ["LevelReq"] = 1725, ["Name"] = "Marine Rear Admiral", ["Task"] = { ["Marine Rear Admiral"] = 8 } },
+		{ ["LevelReq"] = 1750, ["Name"] = "Kilo Admiral", ["Task"] = { ["Kilo Admiral"] = 1 } },
+	}
+	v1.DeepForestIsland3 = {
+		{ ["LevelReq"] = 1775, ["Name"] = "Fishman Raider", ["Task"] = { ["Fishman Raider"] = 8 } },
+		{ ["LevelReq"] = 1800, ["Name"] = "Fishman Captain", ["Task"] = { ["Fishman Captain"] = 8 } },
+	}
+	v1.DeepForestIsland = {
+		{ ["LevelReq"] = 1825, ["Name"] = "Forest Pirate", ["Task"] = { ["Forest Pirate"] = 8 } },
+		{ ["LevelReq"] = 1850, ["Name"] = "Mythological Pirate", ["Task"] = { ["Mythological Pirate"] = 8 } },
+		{ ["LevelReq"] = 1875, ["Name"] = "Captain Elephant", ["Task"] = { ["Captain Elephant"] = 1 } },
+	}
+	v1.DeepForestIsland2 = {
+		{ ["LevelReq"] = 1900, ["Name"] = "Jungle Pirate", ["Task"] = { ["Jungle Pirate"] = 8 } },
+		{ ["LevelReq"] = 1925, ["Name"] = "Musketeer Pirate", ["Task"] = { ["Musketeer Pirate"] = 8 } },
+		{ ["LevelReq"] = 1950, ["Name"] = "Beautiful Pirate", ["Task"] = { ["Beautiful Pirate"] = 1 } },
+	}
+	v1.HauntedQuest1 = {
+		{ ["LevelReq"] = 1975, ["Name"] = "Reborn Skeleton", ["Task"] = { ["Reborn Skeleton"] = 8 } },
+		{ ["LevelReq"] = 2000, ["Name"] = "Living Zombie", ["Task"] = { ["Living Zombie"] = 8 } },
+	}
+	v1.HauntedQuest2 = {
+		{ ["LevelReq"] = 2025, ["Name"] = "Demonic Soul", ["Task"] = { ["Demonic Soul"] = 8 } },
+		{ ["LevelReq"] = 2050, ["Name"] = "Posessed Mummy", ["Task"] = { ["Posessed Mummy"] = 8 } },
+	}
+	v1.NutsIslandQuest = {
+		{ ["LevelReq"] = 2075, ["Name"] = "Peanut Scout", ["Task"] = { ["Peanut Scout"] = 8 } },
+		{ ["LevelReq"] = 2100, ["Name"] = "Peanut President", ["Task"] = { ["Peanut President"] = 8 } },
+	}
+	v1.IceCreamIslandQuest = {
+		{ ["LevelReq"] = 2125, ["Name"] = "Ice Cream Chef", ["Task"] = { ["Ice Cream Chef"] = 8 } },
+		{ ["LevelReq"] = 2150, ["Name"] = "Ice Cream Commander", ["Task"] = { ["Ice Cream Commander"] = 8 } },
+		{ ["LevelReq"] = 2175, ["Name"] = "Cake Queen", ["Task"] = { ["Cake Queen"] = 1 } },
+	}
+	v1.CakeQuest1 = {
+		{ ["LevelReq"] = 2200, ["Name"] = "Cookie Crafter", ["Task"] = { ["Cookie Crafter"] = 8 } },
+		{ ["LevelReq"] = 2225, ["Name"] = "Cake Guard", ["Task"] = { ["Cake Guard"] = 8 } },
+	}
+	v1.CakeQuest2 = {
+		{ ["LevelReq"] = 2250, ["Name"] = "Baking Staff", ["Task"] = { ["Baking Staff"] = 8 } },
+		{ ["LevelReq"] = 2275, ["Name"] = "Head Baker", ["Task"] = { ["Head Baker"] = 8 } },
+	}
+	v1.ChocQuest1 = {
+		{ ["LevelReq"] = 2300, ["Name"] = "Cocoa Warrior", ["Task"] = { ["Cocoa Warrior"] = 8 } },
+		{ ["LevelReq"] = 2325, ["Name"] = "Chocolate Bar Battler", ["Task"] = { ["Chocolate Bar Battler"] = 8 } },
+	}
+	v1.ChocQuest2 = {
+		{ ["LevelReq"] = 2350, ["Name"] = "Sweet Thief", ["Task"] = { ["Sweet Thief"] = 8 } },
+		{ ["LevelReq"] = 2375, ["Name"] = "Candy Rebel", ["Task"] = { ["Candy Rebel"] = 8 } },
+	}
+	v1.CandyQuest1 = {
+		{ ["LevelReq"] = 2400, ["Name"] = "Candy Pirate", ["Task"] = { ["Candy Pirate"] = 8 } },
+		{ ["LevelReq"] = 2425, ["Name"] = "Snow Demon", ["Task"] = { ["Snow Demon"] = 8 } },
+	}
+	v1.TikiQuest1 = {
+		{ ["LevelReq"] = 2450, ["Name"] = "Isle Outlaw", ["Task"] = { ["Isle Outlaw"] = 8 } },
+		{ ["LevelReq"] = 2475, ["Name"] = "Island Boy", ["Task"] = { ["Island Boy"] = 8 } },
+	}
+	v1.TikiQuest2 = {
+		{ ["LevelReq"] = 2500, ["Name"] = "Sun-kissed Warrior", ["Task"] = { ["Sun-kissed Warrior"] = 8 } },
+		{ ["LevelReq"] = 2525, ["Name"] = "Isle Champion", ["Task"] = { ["Isle Champion"] = 8 } },
+	}
+	v1.TikiQuest3 = {
+		{ ["LevelReq"] = 2550, ["Name"] = "Serpent Hunter", ["Task"] = { ["Serpent Hunter"] = 8 } },
+		{ ["LevelReq"] = 2575, ["Name"] = "Skull Slayer", ["Task"] = { ["Skull Slayer"] = 8 } },
+	}
+	v1.SubmergedQuest1 = {
+		{ ["LevelReq"] = 2600, ["Name"] = "Reef Bandit", ["Task"] = { ["Reef Bandit"] = 8 } },
+		{ ["LevelReq"] = 2625, ["Name"] = "Coral Pirate", ["Task"] = { ["Coral Pirate"] = 8 } },
+	}
+	v1.SubmergedQuest2 = {
+		{ ["LevelReq"] = 2650, ["Name"] = "Sea Chanter", ["Task"] = { ["Sea Chanter"] = 8 } },
+		{ ["LevelReq"] = 2675, ["Name"] = "Ocean Prophet", ["Task"] = { ["Ocean Prophet"] = 8 } },
+	}
+	v1.SubmergedQuest3 = {
+		{ ["LevelReq"] = 2675, ["Name"] = "High Disciple", ["Task"] = { ["High Disciple"] = 8 } },
+		{ ["LevelReq"] = 2700, ["Name"] = "Grand Devotee", ["Task"] = { ["Grand Devotee"] = 8 } },
+	}
+	return v1
+end)()
+
+local WindUI
+do
+	local ok, result = pcall(function()
+		return loadstring(game:HttpGet("https://github.com/Footagesus/WindUI/releases/latest/download/main.lua"))()
+	end)
+	if ok and result then
+		WindUI = result
+	else
+		warn("Không thể tải WindUI!")
+		return
+	end
+end
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+local CoreGui = game:GetService("CoreGui")
+local Lighting = game:GetService("Lighting")
+
+local LocalPlayer = Players.LocalPlayer
+
+local FarmConfig = {
+	AutoFarmLevel = false,
+	AutoQuest = true,
+	FarmSelectMob = false,
+	SelectedMob = nil,
+	AutoFarmBoss = false,
+	SelectedBoss = nil,
+	AutoGetSaber = false,
+	AutoFarmChest = false,
+	MobAura = false,
+	MobAuraRange = 35,
+	FarmHeight = 8,
+	FastAttack = true,
+	BringMob = true,
+	AutoBuso = true,
+	BringHoldTime = 1.5,
+	AutoAttackInFarm = true,
+	AttackInterval = 0.25,
+	AnimSpeed = 2.0,
+	MaxCombo = 4,
+	RemoteName = "CM1",
+	ResetComboDelay = 1.2,
+	WaitHeight = 40,
+	WaitRandomRadius = 24,
+	WaitRandomInterval = 1.6,
+	SelectedWeapon = nil,
+}
+
+local StatsConfig = {
+	AutoStats = false,
+	Interval = 0.2,
+	Selected = {
+		["Melee"] = false,
+		["Defense"] = false,
+		["Sword"] = false,
+		["Gun"] = false,
+		["Blox Fruit"] = false,
+	},
+}
+
+local FruitConfig = {
+	AutoRandomFruit = false,
+	RandomInterval = 5,
+	AutoBringFruit = false,
+}
+
+local ShopConfig = {
+	AutoBuyMelee = false,
+	SelectedMelee = "Black Leg",
+	BuyMeleeInterval = 1.5,
+}
+
+local TeleportConfig = {
+	SelectedIsland = nil,
+	SelectedNpc = nil,
+}
+
+local EspConfig = {
+	Player = false,
+	Island = false,
+	Chest = false,
+	Fruits = false,
+}
+
+local PvpConfig = {
+	SelectedPlayer = nil,
+	Spectate = false,
+	TpToPlayer = false,
+	AimbotSkill = false,
+	AimbotGun = false,
+}
+
+local SettingConfig = {
+	NoFog = false,
+	WalkSpeedEnabled = false,
+	WalkSpeed = 16,
+	Noclip = false,
+	Fly = false,
+	FlySpeed = 60,
+}
+
+local OriginalFog = {
+	FogStart = Lighting.FogStart,
+	FogEnd = Lighting.FogEnd,
+	Atmospheres = {},
+}
+for _, child in ipairs(Lighting:GetChildren()) do
+	if child:IsA("Atmosphere") then
+		OriginalFog.Atmospheres[child] = child.Density
+	end
+end
+
+local StatusText = "Idle"
+local Window = nil
+
+local function createStatusHUD()
+	local parent = nil
+	pcall(function()
+		if gethui then
+			parent = gethui()
+		end
+	end)
+	if not parent then
+		pcall(function()
+			parent = CoreGui
+		end)
+	end
+	if not parent then
+		parent = LocalPlayer:WaitForChild("PlayerGui")
+	end
+
+	local old = parent:FindFirstChild("TuScript_StatusHUD")
+	if old then old:Destroy() end
+
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "TuScript_StatusHUD"
+	gui.ResetOnSpawn = false
+	gui.IgnoreGuiInset = true
+	gui.Parent = parent
+
+	local frame = Instance.new("Frame")
+	frame.Name = "StatusBox"
+	frame.AnchorPoint = Vector2.new(1, 0)
+	frame.Position = UDim2.new(1, -12, 0, 12)
+	frame.Size = UDim2.new(0, 164, 0, 36)
+	frame.BackgroundColor3 = Color3.fromRGB(18, 18, 24)
+	frame.BackgroundTransparency = 0.14
+	frame.BorderSizePixel = 0
+	frame.Active = true
+	frame.Parent = gui
+
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 8)
+	corner.Parent = frame
+
+	local stroke = Instance.new("UIStroke")
+	stroke.Color = Color3.fromRGB(95, 110, 255)
+	stroke.Thickness = 1.2
+	stroke.Transparency = 0.3
+	stroke.Parent = frame
+
+	local btn = Instance.new("TextButton")
+	btn.Name = "ToggleButton"
+	btn.Size = UDim2.new(1, -18, 1, 0)
+	btn.Position = UDim2.new(0, 0, 0, 0)
+	btn.BackgroundTransparency = 1
+	btn.AutoButtonColor = false
+	btn.Text = ""
+	btn.Parent = frame
+
+	local statusLbl = Instance.new("TextLabel")
+	statusLbl.Name = "StatusText"
+	statusLbl.Size = UDim2.new(1, -12, 1, 0)
+	statusLbl.Position = UDim2.new(0, 8, 0, 0)
+	statusLbl.BackgroundTransparency = 1
+	statusLbl.Font = Enum.Font.GothamMedium
+	statusLbl.TextSize = 11
+	statusLbl.TextColor3 = Color3.fromRGB(235, 238, 250)
+	statusLbl.TextXAlignment = Enum.TextXAlignment.Left
+	statusLbl.TextTruncate = Enum.TextTruncate.AtEnd
+	statusLbl.Text = "Idle"
+	statusLbl.Parent = btn
+
+	local resizeGrip = Instance.new("TextButton")
+	resizeGrip.Name = "ResizeGrip"
+	resizeGrip.AnchorPoint = Vector2.new(1, 0)
+	resizeGrip.Position = UDim2.new(1, 0, 0, 0)
+	resizeGrip.Size = UDim2.new(0, 16, 1, 0)
+	resizeGrip.BackgroundColor3 = Color3.fromRGB(95, 110, 255)
+	resizeGrip.BackgroundTransparency = 0.78
+	resizeGrip.BorderSizePixel = 0
+	resizeGrip.AutoButtonColor = false
+	resizeGrip.Text = "⋮"
+	resizeGrip.Font = Enum.Font.GothamBold
+	resizeGrip.TextSize = 12
+	resizeGrip.TextColor3 = Color3.fromRGB(205, 212, 255)
+	resizeGrip.Parent = frame
+
+	local gripCorner = Instance.new("UICorner")
+	gripCorner.CornerRadius = UDim.new(0, 8)
+	gripCorner.Parent = resizeGrip
+
+	local dragging = false
+	local dragMoved = false
+	local dragStart = Vector2.zero
+	local startPos = frame.Position
+
+	btn.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			dragging = true
+			dragMoved = false
+			dragStart = input.Position
+			startPos = frame.Position
+		end
+	end)
+
+	local resizing = false
+	local resizeStartX = 0
+	local startWidth = frame.Size.X.Offset
+	local minWidth, maxWidth = 110, 360
+
+	resizeGrip.InputBegan:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			resizing = true
+			resizeStartX = input.Position.X
+			startWidth = frame.Size.X.Offset
+		end
+	end)
+
+	UserInputService.InputChanged:Connect(function(input)
+		if input.UserInputType ~= Enum.UserInputType.MouseMovement and input.UserInputType ~= Enum.UserInputType.Touch then
+			return
+		end
+		if dragging then
+			local delta = input.Position - dragStart
+			if delta.Magnitude > 5 then
+				dragMoved = true
+			end
+			frame.Position = UDim2.new(
+				startPos.X.Scale,
+				startPos.X.Offset + delta.X,
+				startPos.Y.Scale,
+				startPos.Y.Offset + delta.Y
+			)
+		elseif resizing then
+			local deltaX = input.Position.X - resizeStartX
+			local newWidth = math.clamp(startWidth + deltaX, minWidth, maxWidth)
+			frame.Size = UDim2.new(0, newWidth, 0, frame.Size.Y.Offset)
+		end
+	end)
+
+	UserInputService.InputEnded:Connect(function(input)
+		if input.UserInputType == Enum.UserInputType.MouseButton1 or input.UserInputType == Enum.UserInputType.Touch then
+			dragging = false
+			resizing = false
+		end
+	end)
+
+	btn.MouseButton1Click:Connect(function()
+		if dragMoved then return end
+		if Window and Window.Toggle then
+			pcall(function()
+				Window:Toggle()
+			end)
+		end
+	end)
+
+	return statusLbl
+end
+
+local statusLabel = createStatusHUD()
+local function setStatus(msg)
+	if StatusText == msg then return end
+	StatusText = msg
+	if statusLabel and statusLabel.Parent then
+		statusLabel.Text = msg
+	end
+end
+
+local function cleanMobName(name)
+	return (tostring(name or ""):gsub("%s*%[Lv%.%s*%d+%].*$", ""))
+end
+
+local function getAnchorPart(obj)
+	if not obj then return nil end
+	if obj:IsA("BasePart") then return obj end
+	if obj:IsA("Model") then
+		if obj.PrimaryPart and obj.PrimaryPart:IsA("BasePart") then
+			return obj.PrimaryPart
+		end
+		local hrp = obj:FindFirstChild("HumanoidRootPart")
+		if hrp and hrp:IsA("BasePart") then return hrp end
+		local head = obj:FindFirstChild("Head")
+		if head and head:IsA("BasePart") then return head end
+		local handle = obj:FindFirstChild("Handle")
+		if handle and handle:IsA("BasePart") then return handle end
+		for _, d in ipairs(obj:GetDescendants()) do
+			if d:IsA("BasePart") then
+				return d
+			end
+		end
+	end
+	if obj:IsA("Folder") then
+		for _, d in ipairs(obj:GetDescendants()) do
+			if d:IsA("BasePart") then
+				return d
+			end
+		end
+	end
+	return nil
+end
+
+local function safeTeleportToCFrame(cf)
+	local char = LocalPlayer.Character
+	local hrp = char and char:FindFirstChild("HumanoidRootPart")
+	if not hrp or not cf then return end
+	pcall(function()
+		hrp.CFrame = cf
+	end)
+end
+
+local function applyNoFog(enabled)
+	if enabled then
+		Lighting.FogStart = 1e6
+		Lighting.FogEnd = 1e6
+		for _, child in ipairs(Lighting:GetChildren()) do
+			if child:IsA("Atmosphere") then
+				if OriginalFog.Atmospheres[child] == nil then
+					OriginalFog.Atmospheres[child] = child.Density
+				end
+				child.Density = 0
+			end
+		end
+	else
+		Lighting.FogStart = OriginalFog.FogStart
+		Lighting.FogEnd = OriginalFog.FogEnd
+		for atm, density in pairs(OriginalFog.Atmospheres) do
+			if atm and atm.Parent then
+				atm.Density = density
+			end
+		end
+	end
+end
+
+local function getWeaponList()
+	local weapons = {}
+	local seen = {}
+
+	local function scan(container)
+		if not container then return end
+		for _, v in ipairs(container:GetChildren()) do
+			if v:IsA("Tool") and not seen[v.Name] then
+				seen[v.Name] = true
+				table.insert(weapons, v.Name)
+			end
+		end
+	end
+
+	scan(LocalPlayer.Character)
+	scan(LocalPlayer:FindFirstChild("Backpack"))
+	table.sort(weapons)
+
+	if #weapons == 0 then
+		table.insert(weapons, "None")
+	end
+	return weapons
+end
+
+local function equipSelectedWeapon(char, hum)
+	if not char or not hum or not FarmConfig.SelectedWeapon or FarmConfig.SelectedWeapon == "None" then
+		return
+	end
+	if char:FindFirstChild(FarmConfig.SelectedWeapon) then
+		return
+	end
+	local backpack = LocalPlayer:FindFirstChild("Backpack")
+	local tool = backpack and backpack:FindFirstChild(FarmConfig.SelectedWeapon)
+	if tool and tool:IsA("Tool") then
+		pcall(function()
+			hum:EquipTool(tool)
+		end)
+	end
+end
+
+local ToolM1Cache = {}
+local HookedRemotes = {}
+
+local function getToolM1Config(tool)
+	if not tool then return FarmConfig.RemoteName, FarmConfig.MaxCombo end
+	local cached = ToolM1Cache[tool]
+	if cached then
+		return cached.M1Name or FarmConfig.RemoteName, cached.MaxCombo or FarmConfig.MaxCombo
+	end
+
+	local remote = tool:FindFirstChild("RemoteEvent")
+	if remote and remote:IsA("RemoteEvent") and not HookedRemotes[remote] then
+		HookedRemotes[remote] = true
+		remote.OnClientEvent:Connect(function(kind, payload)
+			if kind == "Config" and type(payload) == "table" then
+				ToolM1Cache[tool] = {
+					M1Name = payload.M1Name or FarmConfig.RemoteName,
+					MaxCombo = (type(payload.Animations) == "table" and #payload.Animations > 0) and #payload.Animations or FarmConfig.MaxCombo,
+					Cooldowns = payload.Cooldowns,
+				}
+			end
+		end)
+		pcall(function()
+			remote:FireServer("RequestConfig")
+		end)
+	end
+
+	return FarmConfig.RemoteName, FarmConfig.MaxCombo
+end
+
+local function findWeaponTool(container)
+	if not container then return nil end
+	if FarmConfig.SelectedWeapon and FarmConfig.SelectedWeapon ~= "None" then
+		local chosen = container:FindFirstChild(FarmConfig.SelectedWeapon)
+		if chosen and chosen:IsA("Tool") then
+			return chosen
+		end
+	end
+	for _, v in ipairs(container:GetChildren()) do
+		if v:IsA("Tool") then
+			return v
+		end
+	end
+	return nil
+end
+
+local KnownBossSet = {}
+local QuestEntries = {}
+for tableName, list in pairs(Quests) do
+	for idx, entry in ipairs(list) do
+		local key = string.format("%s #%d (%s - Lv.%d)", tableName, idx, entry.Name, entry.LevelReq)
+		QuestEntries[key] = { Table = tableName, Number = idx, Data = entry }
+		if entry.Task then
+			for mobName, count in pairs(entry.Task) do
+				if count == 1 then
+					KnownBossSet[mobName] = true
+				end
+			end
+		end
+	end
+end
+
+local function isBossQuest(entry)
+	if not entry or not entry.Task then return false end
+	for _, count in pairs(entry.Task) do
+		if count == 1 then
+			return true
+		end
+	end
+	return false
+end
+
+local function getMobList()
+	local mobs = {}
+	local seen = {}
+
+	for _, list in pairs(Quests) do
+		for _, entry in ipairs(list) do
+			if entry.Task then
+				for mobName, count in pairs(entry.Task) do
+					if count > 1 and not seen[mobName] then
+						seen[mobName] = true
+						table.insert(mobs, mobName)
+					end
+				end
+			end
+		end
+	end
+
+	local enemiesFolder = workspace:FindFirstChild("Enemies")
+	if enemiesFolder then
+		for _, mob in ipairs(enemiesFolder:GetChildren()) do
+			local cName = cleanMobName(mob.Name)
+			if cName ~= "" and not KnownBossSet[cName] and not seen[cName] then
+				seen[cName] = true
+				table.insert(mobs, cName)
+			end
+		end
+	end
+
+	table.sort(mobs)
+	if #mobs == 0 then
+		table.insert(mobs, "None")
+	end
+	return mobs
+end
+
+local function getBossList()
+	local bosses = {}
+	local seen = {}
+
+	for bossName in pairs(KnownBossSet) do
+		if not seen[bossName] then
+			seen[bossName] = true
+			table.insert(bosses, bossName)
+		end
+	end
+
+	local enemiesFolder = workspace:FindFirstChild("Enemies")
+	if enemiesFolder then
+		for _, mob in ipairs(enemiesFolder:GetChildren()) do
+			local cName = cleanMobName(mob.Name)
+			if KnownBossSet[cName] and not seen[cName] then
+				seen[cName] = true
+				table.insert(bosses, cName)
+			end
+		end
+	end
+
+	table.sort(bosses)
+	if #bosses == 0 then
+		table.insert(bosses, "None")
+	end
+	return bosses
+end
+
+local function getIslandList()
+	local list = {}
+	local mapFolder = workspace:FindFirstChild("Map")
+	if not mapFolder then return { "None" } end
+	for _, child in ipairs(mapFolder:GetChildren()) do
+		if getAnchorPart(child) then
+			table.insert(list, child.Name)
+		end
+	end
+	table.sort(list)
+	if #list == 0 then
+		table.insert(list, "None")
+	end
+	return list
+end
+
+local KnownNpcNames = {
+	"Blox Fruit Dealer",
+	"Weapon Dealer",
+	"Advanced Weapon Dealer",
+	"Sword Dealer",
+	"Sword Dealer of the West",
+	"Sword Dealer of the East",
+	"Master Sword Dealer",
+	"Living Skeleton",
+	"Boat Dealer",
+	"Marines Boat Dealer",
+	"Advanced Marines Boat Dealer",
+	"Luxury Boat Dealer",
+	"Dark Step Teacher",
+	"Black Leg Teacher",
+	"Ability Teacher",
+	"Mad Scientist",
+	"Lord of Destruction",
+	"Water Kung-fu Teacher",
+	"Weapons Storage",
+	"Treasure Inventory",
+	"Fruit Storage",
+	"Pirate Recruiter",
+	"Marine Recruiter",
+	"Magic Elf",
+	"Santa Claws",
+	"Set Spawn Point",
+	"Blox Fruit Dealer's Cousin",
+	"Indra",
+	"Wenlock",
+	"Sick Man",
+	"Rich Man",
+	"Yoshi",
+	"Parlus",
+	"Hasan",
+	"Remove Blox Fruit",
+	"Robotmega",
+	"Love Letter 1",
+	"Love Letter 2",
+	"Love Letter 3",
+	"Military Detective",
+	"Experienced Captain",
+	"Sea Captain",
+	"Pirate Adventurer",
+	"Bandit Quest Giver",
+	"Adventurer",
+	"Adventure",
+	"Starter Hunter Quest",
+	"Desert Adventurer",
+	"Villager",
+	"Marine Leader",
+	"Sky Adventurer",
+	"Marine",
+	"Colosseum Quest Giver",
+	"Head Jailer",
+	"The Mayor",
+	"King Neptune",
+	"Mole",
+	"Gan Fall Adventurer",
+	"Freezeburg Quest Giver",
+	"Bartilo",
+	"Bounty/Honor Expert",
+	"Manager",
+	"tort",
+	"Customer",
+	"Nerd",
+	"Alchemist",
+	"Legendary Sword Dealer ",
+	"arowe",
+	"The Strongest God",
+	"Sabi",
+	"Cyborg",
+	"norp",
+	"Plokster",
+	"Trevor",
+	"Mysterious Man",
+	"Martial Arts Master",
+	"Phoeyu, the Reformed",
+	"Mysterious Scientist",
+	"arlthmetic",
+	"Mysterious Entity",
+	"Crew Captain",
+	"Awakenings Expert",
+	"Doghouse",
+	"Enhancement Editor",
+	"Guashiem",
+	"El Rodolfo",
+	"El Perro",
+	"El Admin",
+	"Experimic",
+	"Titles Specialist",
+	"Colors Specialist",
+	"unrealexility",
+	"Blox Fruits Dealer Cousin",
+	"Daigrock, the Sharkman",
+	"Master of Enhancement",
+	"Thunder God",
+	"King Red Head",
+	"Mr. Captain",
+	"Elite Hunter",
+	"Player Hunter",
+	"Butler",
+	"Hungry Man",
+	"Lunoven",
+	"Tacomura",
+	"erin",
+	"Citizen",
+	"Previous Hero",
+	"Horned Man",
+	"Arena Trainer",
+	"Death King",
+	"Uzoth",
+	"Sealed King",
+	"Gravestone",
+	"Area 1 Quest Giver",
+	"Area 2 Quest Giver",
+	"Marine Quest Giver",
+	"Graveyard Quest Giver",
+	"Snow Quest Giver",
+	"Ice Quest Giver",
+	"Fire Quest Giver",
+	"Rear Crew Quest Giver",
+	"Front Crew Quest Giver",
+	"Frost Quest Giver",
+	"Forgotten Quest Giver",
+	"Pirate Port Quest Giver",
+	"Amazon Quest Giver",
+	"Amazon Area 2 Quest Giver",
+	"Marine Tree Quest Giver",
+	"Deep Forest Quest Giver",
+	"Deep Forest Area 2 Quest Giver",
+	"Turtle Adventure Quest Giver",
+	"Haunted Castle Quest Giver 1",
+	"Haunted Castle Quest Giver 2",
+	"Unreal Guns Dealer",
+}
+
+local function getNpcList()
+	local list = {}
+	local seen = {}
+
+	local npcsFolder = workspace:FindFirstChild("NPCs") or workspace:FindFirstChild("NPCS")
+	if npcsFolder then
+		for _, child in ipairs(npcsFolder:GetChildren()) do
+			if child:IsA("Model") and child.Name ~= "" and not seen[child.Name] then
+				seen[child.Name] = true
+				table.insert(list, child.Name)
+			end
+		end
+	end
+
+	for _, name in ipairs(KnownNpcNames) do
+		if name ~= "" and not seen[name] then
+			seen[name] = true
+			table.insert(list, name)
+		end
+	end
+
+	table.sort(list)
+	if #list == 0 then
+		table.insert(list, "None")
+	end
+	return list
+end
+
+local function findNpcModel(npcName)
+	if not npcName or npcName == "None" then return nil end
+	local npcsFolder = workspace:FindFirstChild("NPCs") or workspace:FindFirstChild("NPCS")
+	if npcsFolder then
+		local direct = npcsFolder:FindFirstChild(npcName)
+		if direct then return direct end
+		for _, child in ipairs(npcsFolder:GetChildren()) do
+			if child.Name == npcName then
+				return child
+			end
+		end
+	end
+	return nil
+end
+
+local function getPlayerNames()
+	local list = {}
+	for _, plr in ipairs(Players:GetPlayers()) do
+		if plr ~= LocalPlayer then
+			table.insert(list, plr.Name)
+		end
+	end
+	table.sort(list)
+	if #list == 0 then
+		table.insert(list, "None")
+	end
+	return list
+end
+
+local function parseLevelFromText(txt)
+	if type(txt) ~= "string" then return nil end
+	local lv = string.match(txt, "[Ll][Vv]%W*([0-9]+)") or string.match(txt, "[Ll]evel%W*([0-9]+)")
+	return lv and tonumber(lv) or nil
+end
+
+local function getPlayerLevel()
+	local data = LocalPlayer:FindFirstChild("Data")
+	if data then
+		local lv = data:FindFirstChild("Level")
+		if lv and (lv:IsA("IntValue") or lv:IsA("NumberValue")) then
+			return lv.Value
+		end
+	end
+
+	local leaderstats = LocalPlayer:FindFirstChild("leaderstats")
+	if leaderstats then
+		for _, v in ipairs(leaderstats:GetChildren()) do
+			if v:IsA("IntValue") or v:IsA("NumberValue") then
+				local n = string.lower(v.Name)
+				if n == "level" or n == "lv" or string.find(n, "level") or string.find(n, "lvl") then
+					return v.Value
+				end
+			end
+		end
+	end
+
+	for _, obj in ipairs(LocalPlayer:GetDescendants()) do
+		if obj:IsA("IntValue") or obj:IsA("NumberValue") then
+			local n = string.lower(obj.Name)
+			if n == "level" or n == "lv" or n == "lvl" then
+				return obj.Value
+			end
+		end
+	end
+
+	local attrLv = LocalPlayer:GetAttribute("Level") or (LocalPlayer.Character and LocalPlayer.Character:GetAttribute("Level"))
+	if type(attrLv) == "number" then
+		return attrLv
+	end
+
+	local pg = LocalPlayer:FindFirstChild("PlayerGui")
+	if pg then
+		for _, lbl in ipairs(pg:GetDescendants()) do
+			if lbl:IsA("TextLabel") and lbl.Visible then
+				local parsed = parseLevelFromText(lbl.Text)
+				if parsed and parsed > 0 and parsed < 10000 then
+					return parsed
+				end
+			end
+		end
+	end
+
+	return 0
+end
+
+local function pickQuestByLevel(level)
+	local bestTable, bestNum, bestData, bestReq = "BanditQuest1", 1, Quests.BanditQuest1[1], -1
+	for tableName, list in pairs(Quests) do
+		for idx, entry in ipairs(list) do
+			if not isBossQuest(entry) then
+				local req = entry.LevelReq or 0
+				if req <= level and req > bestReq then
+					bestReq = req
+					bestTable = tableName
+					bestNum = idx
+					bestData = entry
+				end
+			end
+		end
+	end
+	return bestTable, bestNum, bestData
+end
+
+local function startQuest(tableName, number)
+	local remotes = ReplicatedStorage:FindFirstChild("Remotes")
+	local questRemote = remotes and remotes:FindFirstChild("QuestRequest")
+	if questRemote and questRemote:IsA("RemoteFunction") then
+		pcall(function()
+			questRemote:InvokeServer("StartQuest", {
+				Number = number,
+				Table = tableName,
+			})
+		end)
+	end
+end
+
+local function hasActiveQuest()
+	local pg = LocalPlayer:FindFirstChild("PlayerGui")
+	if not pg then return false end
+
+	local main = pg:FindFirstChild("Main")
+	if main then
+		local questFrame = main:FindFirstChild("Quest")
+		if questFrame and questFrame:IsA("GuiObject") and questFrame.Visible then
+			return true
+		end
+	end
+
+	for _, gui in ipairs(pg:GetDescendants()) do
+		if gui:IsA("GuiObject") and gui.Visible and string.lower(gui.Name) == "quest" then
+			if gui:FindFirstChild("Container") or gui:FindFirstChildOfClass("TextLabel") then
+				return true
+			end
+		end
+	end
+	return false
+end
+
+local function ensurePlayerHold(hrp)
+	local bv = hrp:FindFirstChild("BF_PlayerHold")
+	if not bv then
+		bv = Instance.new("BodyVelocity")
+		bv.Name = "BF_PlayerHold"
+		bv.MaxForce = Vector3.new(1e5, 1e5, 1e5)
+		bv.Velocity = Vector3.zero
+		bv.Parent = hrp
+	end
+end
+
+local function removePlayerHold(hrp)
+	local bv = hrp and hrp:FindFirstChild("BF_PlayerHold")
+	if bv then bv:Destroy() end
+end
+
+local function removeFlyForces(hrp)
+	if not hrp then return end
+	local bv = hrp:FindFirstChild("TuScript_FlyBV")
+	if bv then bv:Destroy() end
+	local bg = hrp:FindFirstChild("TuScript_FlyBG")
+	if bg then bg:Destroy() end
+end
+
+local function makeLookDownCFrame(pos, lookAtPos, randomYaw)
+	local target = lookAtPos or (pos - Vector3.new(0, FarmConfig.FarmHeight, 0))
+	if (pos - target).Magnitude < 0.05 then
+		target = pos - Vector3.new(0, 1, 0)
+	end
+	local cf = CFrame.lookAt(pos, target, Vector3.new(0, 0, -1))
+	if randomYaw and randomYaw ~= 0 then
+		cf = cf * CFrame.Angles(0, randomYaw, 0)
+	end
+	return cf
+end
+
+local function isMobAlive(mob)
+	if not mob or not mob.Parent then return false end
+	local hum = mob:FindFirstChildOfClass("Humanoid")
+	local hrp = mob:FindFirstChild("HumanoidRootPart")
+	return hum and hum.Health > 0 and hrp ~= nil, hum, hrp
+end
+
+local function getAllMatchingMobs(taskTable)
+	local list = {}
+	local enemiesFolder = workspace:FindFirstChild("Enemies")
+	if not enemiesFolder or not taskTable then return list end
+	for _, mob in ipairs(enemiesFolder:GetChildren()) do
+		local cName = cleanMobName(mob.Name)
+		if taskTable[mob.Name] or taskTable[cName] then
+			local ok, hum, hrp = isMobAlive(mob)
+			if ok then
+				table.insert(list, { model = mob, hum = hum, hrp = hrp })
+			end
+		end
+	end
+	return list
+end
+
+local function getNearbyAliveMob(originPos, range)
+	local enemiesFolder = workspace:FindFirstChild("Enemies")
+	if not enemiesFolder or not originPos then return nil end
+	local best, bestDist = nil, range
+	for _, mob in ipairs(enemiesFolder:GetChildren()) do
+		local ok, hum, hrp = isMobAlive(mob)
+		if ok then
+			local d = (hrp.Position - originPos).Magnitude
+			if d <= bestDist then
+				bestDist = d
+				best = { model = mob, hum = hum, hrp = hrp }
+			end
+		end
+	end
+	return best
+end
+
+local function findNearestMobFromList(mobs, originPos, visited)
+	local best, bestDist = nil, math.huge
+	for _, entry in ipairs(mobs) do
+		if not (visited and visited[entry.model]) then
+			local d = originPos and (entry.hrp.Position - originPos).Magnitude or 0
+			if d < bestDist then
+				bestDist = d
+				best = entry
+			end
+		end
+	end
+	return best
+end
+
+local function findCenterMob(mobs)
+	if #mobs == 0 then return nil end
+	if #mobs == 1 then return mobs[1] end
+
+	local best, bestTotalDist = mobs[1], math.huge
+	for i = 1, #mobs do
+		local total = 0
+		local posA = mobs[i].hrp.Position
+		for j = 1, #mobs do
+			if i ~= j then
+				total = total + (posA - mobs[j].hrp.Position).Magnitude
+			end
+		end
+		if total < bestTotalDist then
+			bestTotalDist = total
+			best = mobs[i]
+		end
+	end
+	return best
+end
+
+local function GetGroundPosition(pos)
+	local params = RaycastParams.new()
+	params.FilterType = Enum.RaycastFilterType.Exclude
+	local ignore = {}
+	if LocalPlayer.Character then table.insert(ignore, LocalPlayer.Character) end
+	local enemiesFolder = workspace:FindFirstChild("Enemies")
+	if enemiesFolder then table.insert(ignore, enemiesFolder) end
+	params.FilterDescendantsInstances = ignore
+
+	local result = workspace:Raycast(pos + Vector3.new(0, 12, 0), Vector3.new(0, -100, 0), params)
+	if result then
+		return result.Position
+	end
+	return pos
+end
+
+local function tpRandomWait40Stud(hrp, centerPos)
+	if not hrp or not hrp.Parent then return end
+	local center = centerPos or hrp.Position
+	local angle = math.random() * math.pi * 2
+	local radius = math.random() * FarmConfig.WaitRandomRadius
+	local targetPos = Vector3.new(
+		center.X + math.cos(angle) * radius,
+		center.Y + FarmConfig.WaitHeight,
+		center.Z + math.sin(angle) * radius
+	)
+	local randomYaw = (math.random() - 0.5) * math.pi * 2
+
+	ensurePlayerHold(hrp)
+	hrp.AssemblyLinearVelocity = Vector3.zero
+	hrp.AssemblyAngularVelocity = Vector3.zero
+	hrp.CFrame = makeLookDownCFrame(targetPos, Vector3.new(center.X, center.Y, center.Z), randomYaw)
+end
+
+local isWaitingSpawn = false
+local waitAnchorPos = nil
+local lastWaitTpAt = 0
+
+local bringVisited = {}
+local bringHoldMob = nil
+local bringHoldStartedAt = 0
+local centerMob = nil
+
+local function resetWaitState()
+	isWaitingSpawn = false
+	lastWaitTpAt = 0
+end
+
+local function resetBringState()
+	bringVisited = {}
+	bringHoldMob = nil
+	bringHoldStartedAt = 0
+	centerMob = nil
+	resetWaitState()
+end
+
+local function isBlocked(char)
+	if not char then return true end
+	if char:FindFirstChild("Dragon") or char:FindFirstChild("Phoenix") then return true end
+	for _, name in ipairs({ "Stun", "Busy", "DisableMovement", "DisableMovements" }) do
+		local obj = char:FindFirstChild(name)
+		if obj then
+			if obj:IsA("BoolValue") and obj.Value then return true end
+			if (obj:IsA("NumberValue") or obj:IsA("IntValue")) and obj.Value >= 1 then return true end
+		end
+	end
+	return false
+end
+
+local hasActiveFarmTarget = false
+local currentTargetMob = nil
+local currentTargetHrp = nil
+local auraTargetMob = nil
+local auraTargetHrp = nil
+local lastQuestCall = 0
+local lockedQuestKey = nil
+local lastKnownLevel = getPlayerLevel()
+local currentActiveQuestKey = nil
+
+local function isAnyFarmActive()
+	return FarmConfig.AutoFarmLevel or FarmConfig.FarmSelectMob or FarmConfig.AutoFarmBoss
+end
+
+local function checkLevelUpAndUpdateQuest()
+	local currentLevel = getPlayerLevel()
+	local qTable, qNum, qData = pickQuestByLevel(currentLevel)
+	local bestKey = string.format("%s #%d (%s - Lv.%d)", qTable, qNum, qData.Name, qData.LevelReq)
+
+	if currentLevel > lastKnownLevel then
+		lastKnownLevel = currentLevel
+		if bestKey ~= currentActiveQuestKey then
+			lockedQuestKey = nil
+			currentActiveQuestKey = bestKey
+			return true, qTable, qNum, qData
+		end
+	end
+
+	return false, qTable, qNum, qData
+end
+
+-- Vòng lặp Farm chính
+task.spawn(function()
+	while true do
+		task.wait(0.1)
+		if not isAnyFarmActive() then
+			hasActiveFarmTarget = false
+			currentTargetMob = nil
+			currentTargetHrp = nil
+			lockedQuestKey = nil
+			waitAnchorPos = nil
+			resetBringState()
+			if not FarmConfig.AutoGetSaber and not FarmConfig.AutoFarmChest and not FarmConfig.MobAura then
+				setStatus("Idle")
+			end
+			continue
+		end
+
+		local char = LocalPlayer.Character
+		local hum = char and char:FindFirstChildOfClass("Humanoid")
+		local hrp = char and char:FindFirstChild("HumanoidRootPart")
+		if not char or not hum or hum.Health <= 0 or not hrp then
+			hasActiveFarmTarget = false
+			currentTargetMob = nil
+			currentTargetHrp = nil
+			setStatus("Waiting for character...")
+			continue
+		end
+
+		equipSelectedWeapon(char, hum)
+
+		local now = os.clock()
+		local targetTask = nil
+		local modeLabel = "Farming"
+
+		if FarmConfig.AutoFarmBoss then
+			if FarmConfig.SelectedBoss and FarmConfig.SelectedBoss ~= "None" then
+				targetTask = { [FarmConfig.SelectedBoss] = true }
+				modeLabel = "Boss"
+			else
+				setStatus("No boss selected")
+				hasActiveFarmTarget = false
+				currentTargetMob = nil
+				currentTargetHrp = nil
+				continue
+			end
+		elseif FarmConfig.FarmSelectMob then
+			if FarmConfig.SelectedMob and FarmConfig.SelectedMob ~= "None" then
+				targetTask = { [FarmConfig.SelectedMob] = true }
+				modeLabel = "Farming"
+			else
+				setStatus("No mob selected")
+				hasActiveFarmTarget = false
+				currentTargetMob = nil
+				currentTargetHrp = nil
+				continue
+			end
+		else
+			local questActive = hasActiveQuest()
+			local leveledUp, newTable, newNum, newData = checkLevelUpAndUpdateQuest()
+			local qTable, qNum, qData
+
+			if questActive and lockedQuestKey and QuestEntries[lockedQuestKey] and not isBossQuest(QuestEntries[lockedQuestKey].Data) then
+				local locked = QuestEntries[lockedQuestKey]
+				qTable, qNum, qData = locked.Table, locked.Number, locked.Data
+			else
+				qTable, qNum, qData = newTable, newNum, newData
+				if not questActive or leveledUp then
+					lockedQuestKey = nil
+				end
+			end
+
+			if FarmConfig.AutoQuest and not hasActiveQuest() and (now - lastQuestCall) >= 3 then
+				lastQuestCall = now
+				setStatus("Taking quest: " .. tostring(qData.Name))
+				startQuest(qTable, qNum)
+				lockedQuestKey = string.format("%s #%d (%s - Lv.%d)", qTable, qNum, qData.Name, qData.LevelReq)
+				currentActiveQuestKey = lockedQuestKey
+			end
+			targetTask = qData and qData.Task
+		end
+
+		local matchingMobs = getAllMatchingMobs(targetTask)
+		if #matchingMobs > 0 then
+			hasActiveFarmTarget = true
+			resetWaitState()
+			waitAnchorPos = GetGroundPosition(matchingMobs[1].hrp.Position)
+
+			if FarmConfig.BringMob and not FarmConfig.AutoFarmBoss then
+				if bringHoldMob and not isMobAlive(bringHoldMob) then
+					bringHoldMob = nil
+					bringHoldStartedAt = 0
+				end
+
+				if bringHoldMob then
+					if (now - bringHoldStartedAt) >= FarmConfig.BringHoldTime then
+						bringVisited[bringHoldMob] = true
+						bringHoldMob = nil
+						bringHoldStartedAt = 0
+					end
+				end
+
+				if not bringHoldMob then
+					local nextEntry = findNearestMobFromList(matchingMobs, hrp.Position, bringVisited)
+					if nextEntry then
+						bringHoldMob = nextEntry.model
+						bringHoldStartedAt = now
+						currentTargetMob = nextEntry.model
+						currentTargetHrp = nextEntry.hrp
+						setStatus("Aggroing: " .. cleanMobName(nextEntry.model.Name))
+					else
+						if not centerMob or not isMobAlive(centerMob) then
+							local mid = findCenterMob(matchingMobs)
+							centerMob = mid and mid.model or nil
+						end
+						if centerMob then
+							local _, _, midHrp = isMobAlive(centerMob)
+							currentTargetMob = centerMob
+							currentTargetHrp = midHrp
+							setStatus("Farming center: " .. cleanMobName(centerMob.Name))
+						end
+					end
+				else
+					local _, _, holdHrp = isMobAlive(bringHoldMob)
+					currentTargetMob = bringHoldMob
+					currentTargetHrp = holdHrp
+					setStatus("Aggroing: " .. cleanMobName(bringHoldMob.Name))
+				end
+			else
+				local nearest = findNearestMobFromList(matchingMobs, hrp.Position, nil)
+				currentTargetMob = nearest and nearest.model or nil
+				currentTargetHrp = nearest and nearest.hrp or nil
+				if currentTargetMob then
+					setStatus(modeLabel .. ": " .. cleanMobName(currentTargetMob.Name))
+				end
+			end
+		else
+			hasActiveFarmTarget = false
+			currentTargetMob = nil
+			currentTargetHrp = nil
+			bringVisited = {}
+			bringHoldMob = nil
+			bringHoldStartedAt = 0
+			centerMob = nil
+
+			if FarmConfig.BringMob then
+				waitAnchorPos = waitAnchorPos or GetGroundPosition(hrp.Position)
+				isWaitingSpawn = true
+				setStatus("Waiting for mobs (40 studs)...")
+				if (now - lastWaitTpAt) >= FarmConfig.WaitRandomInterval then
+					lastWaitTpAt = now
+					tpRandomWait40Stud(hrp, waitAnchorPos)
+				end
+			else
+				setStatus("Waiting for mobs...")
+				resetBringState()
+			end
+		end
+	end
+end)
+
+-- Vòng lặp Mob Aura
+task.spawn(function()
+	while true do
+		task.wait(0.12)
+		if not FarmConfig.MobAura or isAnyFarmActive() then
+			auraTargetMob = nil
+			auraTargetHrp = nil
+			continue
+		end
+
+		local char = LocalPlayer.Character
+		local hum = char and char:FindFirstChildOfClass("Humanoid")
+		local hrp = char and char:FindFirstChild("HumanoidRootPart")
+		if not char or not hum or hum.Health <= 0 or not hrp then
+			auraTargetMob = nil
+			auraTargetHrp = nil
+			continue
+		end
+
+		local nearby = getNearbyAliveMob(hrp.Position, FarmConfig.MobAuraRange)
+		if nearby then
+			auraTargetMob = nearby.model
+			auraTargetHrp = nearby.hrp
+			equipSelectedWeapon(char, hum)
+			setStatus("Mob Aura: " .. cleanMobName(nearby.model.Name))
+		else
+			auraTargetMob = nil
+			auraTargetHrp = nil
+			if not FarmConfig.AutoGetSaber and not FarmConfig.AutoFarmChest then
+				setStatus("Mob Aura: Scanning...")
+			end
+		end
+	end
+end)
+
+-- Vòng lặp Auto Get Saber (thả lỏng nhân vật)
+local saberAttackTarget = nil
+local lastSaberTpAt = 0
+local lastSaberStepKey = nil
+
+task.spawn(function()
+	local remotes = ReplicatedStorage:WaitForChild("Remotes")
+	local commF = remotes:WaitForChild("CommF__")
+	local map = workspace:WaitForChild("Map")
+
+	local function getProgress()
+		local ok, res = pcall(function()
+			return commF:InvokeServer("ProQuestProgress")
+		end)
+		if ok and typeof(res) == "table" then
+			return res
+		end
+		return nil
+	end
+
+	local function looseTpToPart(part, offset, stepKey, cooldown)
+		local char = LocalPlayer.Character
+		local hrp = char and char:FindFirstChild("HumanoidRootPart")
+		if not hrp or not part or not part:IsA("BasePart") then return end
+		local now = os.clock()
+		if lastSaberStepKey == stepKey and (now - lastSaberTpAt) < (cooldown or 2.2) then
+			return
+		end
+		local targetCf = part.CFrame * CFrame.new(offset or Vector3.new(0, 3, 0))
+		if (hrp.Position - targetCf.Position).Magnitude > 6 then
+			lastSaberStepKey = stepKey
+			lastSaberTpAt = now
+			pcall(function()
+				hrp.CFrame = targetCf
+			end)
+		end
+	end
+
+	local function fightTarget(targetNameList, stepKey)
+		local enemies = workspace:FindFirstChild("Enemies")
+		if not enemies then return false end
+		for _, mob in ipairs(enemies:GetChildren()) do
+			local cName = cleanMobName(mob.Name)
+			if targetNameList[mob.Name] or targetNameList[cName] then
+				local ok, hum, hrp = isMobAlive(mob)
+				if ok then
+					saberAttackTarget = mob
+					local char = LocalPlayer.Character
+					local pHum = char and char:FindFirstChildOfClass("Humanoid")
+					if char and pHum and pHum.Health > 0 then
+						equipSelectedWeapon(char, pHum)
+						looseTpToPart(hrp, Vector3.new(0, FarmConfig.FarmHeight, 0), stepKey .. "_" .. tostring(mob), 1.4)
+					end
+					setStatus("Saber: Fighting " .. cName)
+					return true
+				end
+			end
+		end
+		saberAttackTarget = nil
+		return false
+	end
+
+	while true do
+		task.wait(0.4)
+		if not FarmConfig.AutoGetSaber then
+			saberAttackTarget = nil
+			lastSaberStepKey = nil
+			continue
+		end
+
+		local jungle = map:FindFirstChild("Jungle")
+		local desert = map:FindFirstChild("Desert")
+		local ice = map:FindFirstChild("Ice")
+		if not jungle or not desert or not ice then
+			setStatus("Saber: Map not loaded")
+			continue
+		end
+
+		local progress = getProgress()
+		if not progress then
+			setStatus("Saber: Checking progress...")
+			continue
+		end
+
+		local platesDone = true
+		local platesData = progress.Plates
+		local questPlates = jungle:FindFirstChild("QuestPlates")
+		if typeof(platesData) == "table" and questPlates then
+			for i = 1, 5 do
+				local key = tostring(i)
+				if platesData[key] ~= true then
+					platesDone = false
+					setStatus("Saber: Plate " .. key)
+					local plate = questPlates:FindFirstChild("Plate" .. key)
+					local btn = plate and plate:FindFirstChild("Button", true)
+					if btn then looseTpToPart(btn, Vector3.new(0, 2, 0), "plate_" .. key, 1.5) end
+					pcall(function()
+						commF:InvokeServer("ProQuestProgress", "Plate", key)
+					end)
+					task.wait(0.7)
+					break
+				end
+			end
+		end
+		if not platesDone then continue end
+
+		if not progress.UsedTorch then
+			setStatus("Saber: Torch step")
+			local torchPart = jungle:FindFirstChild("Torch")
+			if torchPart then looseTpToPart(torchPart, Vector3.new(0, 2, 0), "torch_get", 2.5) end
+			pcall(function()
+				commF:InvokeServer("ProQuestProgress", "GetTorch")
+			end)
+			task.wait(0.6)
+
+			local burn = desert:FindFirstChild("Burn")
+			local firePart = burn and burn:FindFirstChild("Fire")
+			if firePart then looseTpToPart(firePart, Vector3.new(0, 2.5, 0), "torch_burn", 6.0) end
+			task.wait(5.2)
+			pcall(function()
+				commF:InvokeServer("ProQuestProgress", "DestroyTorch")
+			end)
+			continue
+		end
+
+		if not progress.UsedCup then
+			setStatus("Saber: Cup step")
+			local cupPart = desert:FindFirstChild("Cup")
+			if cupPart then looseTpToPart(cupPart, Vector3.new(0, 2, 0), "cup_get", 2.5) end
+			pcall(function()
+				commF:InvokeServer("ProQuestProgress", "GetCup")
+			end)
+			task.wait(0.6)
+
+			local drop = ice:FindFirstChild("ParticleDrop")
+			local waterPart = drop and drop:FindFirstChild("Water")
+			if waterPart then looseTpToPart(waterPart, Vector3.new(0, 2.5, 0), "cup_fill", 2.5) end
+			task.wait(0.6)
+			pcall(function()
+				commF:InvokeServer("ProQuestProgress", "FillCup")
+			end)
+			continue
+		end
+
+		if not progress.KilledMob then
+			if not hasActiveQuest() then
+				setStatus("Saber: JungleQuest")
+				startQuest("JungleQuest", 1)
+				task.wait(0.8)
+			end
+			if not fightTarget({ ["Mob Leader"] = true }, "saber_leader") then
+				setStatus("Saber: Waiting Mob Leader")
+			end
+			continue
+		end
+
+		if not progress.UsedRelic then
+			setStatus("Saber: Place Relic")
+			local finalArea = jungle:FindFirstChild("Final")
+			local invis = finalArea and finalArea:FindFirstChild("Invis")
+			if invis then looseTpToPart(invis, Vector3.new(0, 2.5, 0), "saber_relic", 2.5) end
+			pcall(function()
+				commF:InvokeServer("ProQuestProgress", "PlaceRelic")
+			end)
+			task.wait(0.8)
+			continue
+		end
+
+		if not fightTarget({ ["Saber Expert"] = true, ["Shanks"] = true }, "saber_boss") then
+			setStatus("Saber: Waiting Boss")
+		end
+	end
+end)
+
+-- Vòng lặp Auto Farm Chest
+local visitedChests = {}
+local lastChestReset = os.clock()
+
+local function getNearestChest(originPos)
+	local chestsFolder = workspace:FindFirstChild("Chests")
+	if not chestsFolder then return nil end
+
+	local best, bestPart, bestDist = nil, nil, math.huge
+	for _, chest in ipairs(chestsFolder:GetChildren()) do
+		if not visitedChests[chest] then
+			local part = getAnchorPart(chest)
+			if part and part.Parent then
+				local d = originPos and (part.Position - originPos).Magnitude or 0
+				if d < bestDist then
+					bestDist = d
+					best = chest
+					bestPart = part
+				end
+			end
+		end
+	end
+	return best, bestPart
+end
+
+task.spawn(function()
+	while true do
+		task.wait(0.45)
+		if not FarmConfig.AutoFarmChest then
+			continue
+		end
+
+		if (os.clock() - lastChestReset) > 25 then
+			visitedChests = {}
+			lastChestReset = os.clock()
+		end
+
+		local char = LocalPlayer.Character
+		local hrp = char and char:FindFirstChild("HumanoidRootPart")
+		if not hrp then continue end
+
+		local chest, part = getNearestChest(hrp.Position)
+		if chest and part then
+			visitedChests[chest] = true
+			setStatus("Chest: " .. tostring(chest.Name))
+			safeTeleportToCFrame(part.CFrame * CFrame.new(0, 2.5, 0))
+		else
+			visitedChests = {}
+			setStatus("Waiting for chests...")
+		end
+	end
+end)
+
+local function getPvpTarget()
+	if PvpConfig.SelectedPlayer and PvpConfig.SelectedPlayer ~= "None" then
+		local plr = Players:FindFirstChild(PvpConfig.SelectedPlayer)
+		if plr and plr ~= LocalPlayer and plr.Character then
+			local hum = plr.Character:FindFirstChildOfClass("Humanoid")
+			local hrp = plr.Character:FindFirstChild("HumanoidRootPart")
+			if hum and hum.Health > 0 and hrp then
+				return plr, hrp
+			end
+		end
+	end
+	local myHrp = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+	if not myHrp then return nil, nil end
+	local bestPlr, bestHrp, bestDist = nil, nil, math.huge
+	for _, plr in ipairs(Players:GetPlayers()) do
+		if plr ~= LocalPlayer and plr.Character then
+			local hum = plr.Character:FindFirstChildOfClass("Humanoid")
+			local hrp = plr.Character:FindFirstChild("HumanoidRootPart")
+			if hum and hum.Health > 0 and hrp then
+				local d = (hrp.Position - myHrp.Position).Magnitude
+				if d < bestDist then
+					bestDist = d
+					bestPlr = plr
+					bestHrp = hrp
+				end
+			end
+		end
+	end
+	return bestPlr, bestHrp
+end
+
+local function applyWalkSpeed(dt)
+	local char = LocalPlayer.Character
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	local hrp = char and char:FindFirstChild("HumanoidRootPart")
+	if not SettingConfig.WalkSpeedEnabled or not char or not hum or not hrp or hum.Health <= 0 then
+		return
+	end
+	hum.WalkSpeed = SettingConfig.WalkSpeed
+	if not SettingConfig.Fly and not isAnyFarmActive() and not PvpConfig.TpToPlayer then
+		local moveDir = hum.MoveDirection
+		if moveDir.Magnitude > 0.05 and hum.WalkSpeed < SettingConfig.WalkSpeed then
+			local extraDist = math.max(0, SettingConfig.WalkSpeed - hum.WalkSpeed) * (dt or 0.016)
+			hrp.CFrame = hrp.CFrame + (moveDir.Unit * extraDist)
+		end
+	end
+end
+
+RunService.RenderStepped:Connect(function(dt)
+	applyWalkSpeed(dt)
+end)
+
+RunService.Stepped:Connect(function()
+	if isAnyFarmActive() or SettingConfig.Noclip or (FarmConfig.MobAura and auraTargetMob ~= nil) then
+		local char = LocalPlayer.Character
+		if char then
+			for _, part in ipairs(char:GetDescendants()) do
+				if part:IsA("BasePart") and part.CanCollide then
+					part.CanCollide = false
+				end
+			end
+		end
+	end
+end)
+
+local lastAttack = 0
+local lastHitTime = 0
+local combo = 0
+
+RunService.Heartbeat:Connect(function(dt)
+	local char = LocalPlayer.Character
+	local hum = char and char:FindFirstChildOfClass("Humanoid")
+	local hrp = char and char:FindFirstChild("HumanoidRootPart")
+
+	applyWalkSpeed(dt)
+
+	if SettingConfig.Fly and char and hum and hum.Health > 0 and hrp and not isAnyFarmActive() then
+		local cam = workspace.CurrentCamera
+		local bv = hrp:FindFirstChild("TuScript_FlyBV")
+		if not bv then
+			bv = Instance.new("BodyVelocity")
+			bv.Name = "TuScript_FlyBV"
+			bv.MaxForce = Vector3.new(1e5, 1e5, 1e5)
+			bv.Parent = hrp
+		end
+		local bg = hrp:FindFirstChild("TuScript_FlyBG")
+		if not bg then
+			bg = Instance.new("BodyGyro")
+			bg.Name = "TuScript_FlyBG"
+			bg.MaxTorque = Vector3.new(1e5, 1e5, 1e5)
+			bg.P = 9e4
+			bg.Parent = hrp
+		end
+		if cam then
+			local moveDir = hum.MoveDirection
+			local vel = Vector3.zero
+			if moveDir.Magnitude > 0 then
+				vel = moveDir * SettingConfig.FlySpeed
+			end
+			if UserInputService:IsKeyDown(Enum.KeyCode.Space) then
+				vel = vel + Vector3.new(0, SettingConfig.FlySpeed, 0)
+			elseif UserInputService:IsKeyDown(Enum.KeyCode.LeftShift) or UserInputService:IsKeyDown(Enum.KeyCode.LeftControl) then
+				vel = vel - Vector3.new(0, SettingConfig.FlySpeed, 0)
+			end
+			bv.Velocity = vel
+			bg.CFrame = cam.CFrame
+		end
+	else
+		removeFlyForces(hrp)
+	end
+
+	if PvpConfig.TpToPlayer and hrp and not isAnyFarmActive() then
+		local targetPlr, targetHrp = getPvpTarget()
+		if targetHrp then
+			hrp.CFrame = targetHrp.CFrame * CFrame.new(0, 0, -4)
+			setStatus("TP PvP: " .. targetPlr.Name)
+		end
+	end
+
+	if PvpConfig.AimbotSkill or PvpConfig.AimbotGun then
+		local cam = workspace.CurrentCamera
+		local equippedTool = char and char:FindFirstChildOfClass("Tool")
+		local isGun = equippedTool and (equippedTool.ToolTip == "Gun" or string.find(string.lower(equippedTool.Name), "gun") or string.find(string.lower(equippedTool.Name), "slingshot") or string.find(string.lower(equippedTool.Name), "musket") or string.find(string.lower(equippedTool.Name), "flintlock") or string.find(string.lower(equippedTool.Name), "cannon"))
+		local shouldAim = PvpConfig.AimbotSkill or (PvpConfig.AimbotGun and isGun)
+		if cam and shouldAim then
+			local _, targetHrp = getPvpTarget()
+			if targetHrp then
+				cam.CFrame = CFrame.new(cam.CFrame.Position, targetHrp.Position)
+			end
+		end
+	end
+
+	local activeTargetMob = isAnyFarmActive() and currentTargetMob or (FarmConfig.MobAura and auraTargetMob or nil)
+	local activeTargetHrp = isAnyFarmActive() and currentTargetHrp or (FarmConfig.MobAura and auraTargetHrp or nil)
+
+	if (isAnyFarmActive() or (FarmConfig.MobAura and auraTargetMob ~= nil)) and char and hum and hum.Health > 0 and hrp then
+		if isAnyFarmActive() and isWaitingSpawn then
+			ensurePlayerHold(hrp)
+			hrp.AssemblyLinearVelocity = Vector3.zero
+			hrp.AssemblyAngularVelocity = Vector3.zero
+		elseif activeTargetMob and activeTargetHrp and activeTargetHrp.Parent then
+			local targetHum = activeTargetMob:FindFirstChildOfClass("Humanoid")
+			if targetHum and targetHum.Health > 0 then
+				local anchorPos = activeTargetHrp.Position
+				local standPos = anchorPos + Vector3.new(0, FarmConfig.FarmHeight, 0)
+
+				ensurePlayerHold(hrp)
+				hrp.AssemblyLinearVelocity = Vector3.zero
+				hrp.AssemblyAngularVelocity = Vector3.zero
+				hrp.CFrame = makeLookDownCFrame(standPos, anchorPos)
+			end
+		end
+	else
+		removePlayerHold(hrp)
+	end
+
+	if not FarmConfig.FastAttack and not FarmConfig.MobAura and not FarmConfig.AutoGetSaber then return end
+	local now = os.clock()
+	if combo > 0 and (now - lastHitTime) > FarmConfig.ResetComboDelay then
+		combo = 0
+	end
+	if (now - lastAttack) < FarmConfig.AttackInterval then return end
+
+	if not char or not hum or hum.Health <= 0 or isBlocked(char) then return end
+
+	local tool = findWeaponTool(char:FindFirstChild("Combat")) or findWeaponTool(char)
+	if not tool then return end
+
+	local holdingMouse = UserInputService:IsMouseButtonPressed(Enum.UserInputType.MouseButton1)
+	local autoFarmAttack = isAnyFarmActive() and FarmConfig.AutoAttackInFarm and hasActiveFarmTarget and not isWaitingSpawn
+	local saberAttack = FarmConfig.AutoGetSaber and saberAttackTarget ~= nil
+	local auraAttack = FarmConfig.MobAura and auraTargetMob ~= nil
+
+	if not holdingMouse and not autoFarmAttack and not auraAttack and not saberAttack then return end
+
+	local remote = tool:FindFirstChild("RemoteEvent")
+	local m1Name, maxCombo = getToolM1Config(tool)
+
+	lastAttack = now
+	lastHitTime = now
+	combo = (combo % math.max(1, maxCombo)) + 1
+
+	if remote and remote:IsA("RemoteEvent") then
+		pcall(function()
+			remote:FireServer(m1Name, combo)
+		end)
+	else
+		pcall(function()
+			tool:Activate()
+		end)
+	end
+
+	local animator = hum:FindFirstChildOfClass("Animator")
+	if animator then
+		for _, track in ipairs(animator:GetPlayingAnimationTracks()) do
+			if track.Priority == Enum.AnimationPriority.Action3 or track.Priority == Enum.AnimationPriority.Action2 then
+				pcall(function()
+					track:AdjustSpeed(FarmConfig.AnimSpeed)
+				end)
+			end
+		end
+	end
+end)
+
+-- Auto Stats
+task.spawn(function()
+	local statRemote = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("RequestAddStat")
+	while true do
+		task.wait(StatsConfig.Interval)
+		if not StatsConfig.AutoStats then continue end
+		for _, statName in ipairs({ "Melee", "Defense", "Sword", "Gun", "Blox Fruit" }) do
+			if StatsConfig.Selected[statName] then
+				pcall(function() statRemote:FireServer(statName, 1) end)
+			end
+		end
+	end
+end)
+
+-- Auto Buso
+task.spawn(function()
+	while true do
+		task.wait(1)
+		if not FarmConfig.AutoBuso then continue end
+		local char = LocalPlayer.Character
+		if char and not char:FindFirstChild("HasBuso") then
+			pcall(function() ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("EquipBuso"):FireServer() end)
+		end
+	end
+end)
+
+-- Auto Buy Melee
+local function buyMelee(meleeName)
+	pcall(function()
+		local args = { "Buy", meleeName }
+		ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("FightStyleRequest"):InvokeServer(unpack(args))
+	end)
+end
+
+task.spawn(function()
+	while true do
+		task.wait(ShopConfig.BuyMeleeInterval)
+		if not ShopConfig.AutoBuyMelee then continue end
+		if ShopConfig.SelectedMelee then buyMelee(ShopConfig.SelectedMelee) end
+	end
+end)
+
+-- Auto Random Fruit
+local function randomFruitOnce()
+	pcall(function()
+		local args = { "Buy" }
+		ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("BFRandom"):InvokeServer(unpack(args))
+	end)
+end
+
+task.spawn(function()
+	while true do
+		task.wait(FruitConfig.RandomInterval)
+		if not FruitConfig.AutoRandomFruit then continue end
+		randomFruitOnce()
+	end
+end)
+
+-- Auto Bring Fruit
+local function isFruitModelOrTool(obj)
+	if not obj then return false end
+	if obj:IsA("Tool") then
+		return string.find(string.lower(obj.Name), "fruit") ~= nil or obj:FindFirstChild("Handle") ~= nil
+	end
+	if obj:IsA("Model") then
+		local n = string.lower(obj.Name)
+		return string.find(n, "fruit") ~= nil and obj:FindFirstChild("Handle") ~= nil
+	end
+	return false
+end
+
+task.spawn(function()
+	while true do
+		task.wait(0.35)
+		if not FruitConfig.AutoBringFruit then continue end
+		local char = LocalPlayer.Character
+		local hrp = char and char:FindFirstChild("HumanoidRootPart")
+		if not hrp then continue end
+
+		for _, obj in ipairs(workspace:GetChildren()) do
+			if isFruitModelOrTool(obj) then
+				local handle = obj:FindFirstChild("Handle")
+				if handle and handle:IsA("BasePart") then
+					pcall(function()
+						handle.CanCollide = false
+						local bp = handle:FindFirstChild("BF_FruitHold")
+						if not bp then
+							bp = Instance.new("BodyPosition")
+							bp.Name = "BF_FruitHold"
+							bp.MaxForce = Vector3.new(1e5, 1e5, 1e5)
+							bp.P = 1e4
+							bp.D = 1e3
+							bp.Parent = handle
+						end
+						bp.Position = hrp.Position + Vector3.new(0, 1.5, 0)
+						handle.CFrame = hrp.CFrame * CFrame.new(0, 1.5, 0)
+					end)
+				end
+			end
+		end
+	end
+end)
+
+-- ESP
+local EspObjects = { Player = {}, Island = {}, Chest = {}, Fruits = {} }
+
+local function clearEspCategory(category)
+	local bucket = EspObjects[category]
+	if not bucket then return end
+	for target, tag in pairs(bucket) do
+		pcall(function() if tag and tag.Parent then tag:Destroy() end end)
+		bucket[target] = nil
+	end
+end
+
+local function createEspTag(adornee, text, color, tagName)
+	if not adornee or not adornee.Parent then return nil end
+	local old = adornee:FindFirstChild(tagName)
+	if old then old:Destroy() end
+
+	local bg = Instance.new("BillboardGui")
+	bg.Name = tagName
+	bg.Adornee = adornee
+	bg.Size = UDim2.new(0, 150, 0, 26)
+	bg.StudsOffset = Vector3.new(0, 2.5, 0)
+	bg.AlwaysOnTop = true
+	bg.Parent = adornee
+
+	local lbl = Instance.new("TextLabel")
+	lbl.Size = UDim2.new(1, 0, 1, 0)
+	lbl.BackgroundTransparency = 1
+	lbl.Font = Enum.Font.GothamBold
+	lbl.TextSize = 12
+	lbl.TextColor3 = color
+	lbl.TextStrokeTransparency = 0.2
+	lbl.Text = text
+	lbl.Parent = bg
+	return bg
+end
+
+task.spawn(function()
+	while true do
+		task.wait(0.8)
+		if EspConfig.Player then
+			for _, plr in ipairs(Players:GetPlayers()) do
+				if plr ~= LocalPlayer and plr.Character then
+					local hrp = plr.Character:FindFirstChild("HumanoidRootPart")
+					local hum = plr.Character:FindFirstChildOfClass("Humanoid")
+					if hrp then
+						local hp = hum and math.floor(hum.Health) or 0
+						local myHrp = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+						local dist = myHrp and math.floor((hrp.Position - myHrp.Position).Magnitude) or 0
+						local tag = EspObjects.Player[plr]
+						if not tag or not tag.Parent then
+							tag = createEspTag(hrp, "", Color3.fromRGB(255, 85, 85), "TuScript_ESP_Player")
+							EspObjects.Player[plr] = tag
+						end
+						local lbl = tag and tag:FindFirstChildOfClass("TextLabel")
+						if lbl then lbl.Text = string.format("%s [%d HP] (%dm)", plr.Name, hp, dist) end
+					end
+				end
+			end
+		else
+			clearEspCategory("Player")
+		end
+
+		if EspConfig.Island then
+			local mapFolder = workspace:FindFirstChild("Map")
+			local active = {}
+			if mapFolder then
+				for _, island in ipairs(mapFolder:GetChildren()) do
+					local part = getAnchorPart(island)
+					if part then
+						active[island] = true
+						local myHrp = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+						local dist = myHrp and math.floor((part.Position - myHrp.Position).Magnitude) or 0
+						local tag = EspObjects.Island[island]
+						if not tag or not tag.Parent then
+							tag = createEspTag(part, "", Color3.fromRGB(90, 200, 255), "TuScript_ESP_Island")
+							EspObjects.Island[island] = tag
+						end
+						local lbl = tag and tag:FindFirstChildOfClass("TextLabel")
+						if lbl then lbl.Text = string.format("%s (%dm)", island.Name, dist) end
+					end
+				end
+			end
+			for obj, tag in pairs(EspObjects.Island) do
+				if not active[obj] then pcall(function() tag:Destroy() end) EspObjects.Island[obj] = nil end
+			end
+		else
+			clearEspCategory("Island")
+		end
+
+		if EspConfig.Chest then
+			local chestsFolder = workspace:FindFirstChild("Chests")
+			local active = {}
+			if chestsFolder then
+				for _, chest in ipairs(chestsFolder:GetChildren()) do
+					local part = getAnchorPart(chest)
+					if part then
+						active[chest] = true
+						local tag = EspObjects.Chest[chest]
+						if not tag or not tag.Parent then
+							tag = createEspTag(part, chest.Name, Color3.fromRGB(255, 215, 70), "TuScript_ESP_Chest")
+							EspObjects.Chest[chest] = tag
+						end
+					end
+				end
+			end
+			for obj, tag in pairs(EspObjects.Chest) do
+				if not active[obj] then pcall(function() tag:Destroy() end) EspObjects.Chest[obj] = nil end
+			end
+		else
+			clearEspCategory("Chest")
+		end
+
+		if EspConfig.Fruits then
+			local active = {}
+			for _, obj in ipairs(workspace:GetChildren()) do
+				if isFruitModelOrTool(obj) then
+					local part = getAnchorPart(obj)
+					if part then
+						active[obj] = true
+						local myHrp = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+						local dist = myHrp and math.floor((part.Position - myHrp.Position).Magnitude) or 0
+						local tag = EspObjects.Fruits[obj]
+						if not tag or not tag.Parent then
+							tag = createEspTag(part, "", Color3.fromRGB(160, 255, 120), "TuScript_ESP_Fruit")
+							EspObjects.Fruits[obj] = tag
+						end
+						local lbl = tag and tag:FindFirstChildOfClass("TextLabel")
+						if lbl then lbl.Text = string.format("%s (%dm)", obj.Name, dist) end
+					end
+				end
+			end
+			for obj, tag in pairs(EspObjects.Fruits) do
+				if not active[obj] then pcall(function() tag:Destroy() end) EspObjects.Fruits[obj] = nil end
+			end
+		else
+			clearEspCategory("Fruits")
+		end
+	end
+end)
+
+-- Spectate
+task.spawn(function()
+	while true do
+		task.wait(0.15)
+		local cam = workspace.CurrentCamera
+		if not cam then continue end
+		if PvpConfig.Spectate and PvpConfig.SelectedPlayer and PvpConfig.SelectedPlayer ~= "None" then
+			local targetPlr = Players:FindFirstChild(PvpConfig.SelectedPlayer)
+			local targetHum = targetPlr and targetPlr.Character and targetPlr.Character:FindFirstChildOfClass("Humanoid")
+			if targetHum then cam.CameraSubject = targetHum end
+		else
+			local myHum = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+			if myHum and cam.CameraSubject ~= myHum then cam.CameraSubject = myHum end
+		end
+	end
+end)
+
+Window = WindUI:CreateWindow({
+	Title = "FTS HUB | Projeto Remasterizado",
+	Icon = "solar:shield-bold",
+	Author = "by fts9999",
+	Folder = "TuScript_WindUI",
+	Size = UDim2.fromOffset(560, 440),
+	Theme = "Dark",
+	Transparent = true,
+})
+
+local MainTab = Window:Tab({ Title = "Main", Icon = "solar:home-bold" })
+local StatsTab = Window:Tab({ Title = "Stats", Icon = "solar:chart-bold" })
+local ShopTab = Window:Tab({ Title = "Shop", Icon = "solar:shop-bold" })
+local FruitTab = Window:Tab({ Title = "Fruit", Icon = "solar:magic-stick-3-bold" })
+local TeleportTab = Window:Tab({ Title = "Teleport", Icon = "solar:map-point-bold" })
+local EspTab = Window:Tab({ Title = "ESP", Icon = "solar:eye-bold" })
+local PvpTab = Window:Tab({ Title = "PvP", Icon = "solar:sword-bold" })
+local SettingTab = Window:Tab({ Title = "Setting", Icon = "solar:settings-bold" })
+
+-- Tab Main
+local initialWeapons = getWeaponList()
+FarmConfig.SelectedWeapon = initialWeapons[1]
+
+local WeaponDropdown = MainTab:Dropdown({
+	Title = "Select Weapon",
+	Values = initialWeapons,
+	Value = FarmConfig.SelectedWeapon,
+	Callback = function(v) FarmConfig.SelectedWeapon = v end,
+})
+
+MainTab:Button({
+	Title = "Refresh Weapon",
+	Callback = function()
+		local updated = getWeaponList()
+		if WeaponDropdown.Refresh then WeaponDropdown:Refresh(updated) end
+		if not table.find(updated, FarmConfig.SelectedWeapon) then
+			FarmConfig.SelectedWeapon = updated[1]
+			if WeaponDropdown.Select then WeaponDropdown:Select(updated[1]) end
+		end
+	end,
+})
+
+MainTab:Toggle({
+	Title = "Auto Farm Level",
+	Value = FarmConfig.AutoFarmLevel,
+	Callback = function(v)
+		FarmConfig.AutoFarmLevel = v
+		if not v and not isAnyFarmActive() then
+			waitAnchorPos = nil
+			resetBringState()
+			setStatus(FarmConfig.MobAura and "Mob Aura: Scanning..." or "Idle")
+		end
+	end,
+})
+
+MainTab:Toggle({
+	Title = "Auto Quest",
+	Value = FarmConfig.AutoQuest,
+	Callback = function(v) FarmConfig.AutoQuest = v end,
+})
+
+local initialMobs = getMobList()
+FarmConfig.SelectedMob = initialMobs[1]
+
+local MobDropdown = MainTab:Dropdown({
+	Title = "Select Mob",
+	Values = initialMobs,
+	Value = FarmConfig.SelectedMob,
+	Callback = function(v)
+		FarmConfig.SelectedMob = v
+		resetBringState()
+	end,
+})
+
+MainTab:Button({
+	Title = "Refresh Mob",
+	Callback = function()
+		local updated = getMobList()
+		if MobDropdown.Refresh then MobDropdown:Refresh(updated) end
+		if not table.find(updated, FarmConfig.SelectedMob) then
+			FarmConfig.SelectedMob = updated[1]
+			if MobDropdown.Select then MobDropdown:Select(updated[1]) end
+		end
+	end,
+})
+
+MainTab:Toggle({
+	Title = "Farm Select Mob",
+	Value = FarmConfig.FarmSelectMob,
+	Callback = function(v)
+		FarmConfig.FarmSelectMob = v
+		resetBringState()
+		if not v and not isAnyFarmActive() then
+			waitAnchorPos = nil
+			setStatus(FarmConfig.MobAura and "Mob Aura: Scanning..." or "Idle")
+		end
+	end,
+})
+
+local initialBosses = getBossList()
+FarmConfig.SelectedBoss = initialBosses[1]
+
+local BossDropdown = MainTab:Dropdown({
+	Title = "Select Boss",
+	Values = initialBosses,
+	Value = FarmConfig.SelectedBoss,
+	Callback = function(v)
+		FarmConfig.SelectedBoss = v
+		resetBringState()
+	end,
+})
+
+MainTab:Button({
+	Title = "Refresh Boss",
+	Callback = function()
+		local updated = getBossList()
+		if BossDropdown.Refresh then BossDropdown:Refresh(updated) end
+		if not table.find(updated, FarmConfig.SelectedBoss) then
+			FarmConfig.SelectedBoss = updated[1]
+			if BossDropdown.Select then BossDropdown:Select(updated[1]) end
+		end
+	end,
+})
+
+MainTab:Toggle({
+	Title = "Auto Farm Boss",
+	Value = FarmConfig.AutoFarmBoss,
+	Callback = function(v)
+		FarmConfig.AutoFarmBoss = v
+		resetBringState()
+		if not v and not isAnyFarmActive() then
+			waitAnchorPos = nil
+			setStatus(FarmConfig.MobAura and "Mob Aura: Scanning..." or "Idle")
+		end
+	end,
+})
+
+MainTab:Toggle({
+	Title = "Mob Aura",
+	Value = FarmConfig.MobAura,
+	Callback = function(v)
+		FarmConfig.MobAura = v
+		if not v then
+			auraTargetMob = nil
+			auraTargetHrp = nil
+			if not isAnyFarmActive() then
+				local hrp = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+				removePlayerHold(hrp)
+				setStatus("Idle")
+			end
+		end
+	end,
+})
+
+MainTab:Toggle({
+	Title = "Auto Farm Chest",
+	Value = FarmConfig.AutoFarmChest,
+	Callback = function(v)
+		FarmConfig.AutoFarmChest = v
+		if not v and not isAnyFarmActive() and not FarmConfig.AutoGetSaber and not FarmConfig.MobAura then
+			setStatus("Idle")
+		end
+	end,
+})
+
+MainTab:Button({
+	Title = "TP Nearest Chest",
+	Callback = function()
+		local hrp = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+		local _, part = getNearestChest(hrp and hrp.Position)
+		if part then safeTeleportToCFrame(part.CFrame * CFrame.new(0, 2.5, 0)) end
+	end,
+})
+
+MainTab:Toggle({
+	Title = "Auto Get Saber",
+	Value = FarmConfig.AutoGetSaber,
+	Callback = function(v)
+		FarmConfig.AutoGetSaber = v
+		if not v then
+			saberAttackTarget = nil
+			lastSaberStepKey = nil
+			if not isAnyFarmActive() and not FarmConfig.MobAura then setStatus("Idle") end
+		end
+	end,
+})
+
+-- Tab Stats
+StatsTab:Toggle({ Title = "Auto Stats", Value = StatsConfig.AutoStats, Callback = function(v) StatsConfig.AutoStats = v end })
+StatsTab:Slider({
+	Title = "Stat Delay (s)",
+	Step = 0.05,
+	Value = { Min = 0.1, Max = 2, Default = StatsConfig.Interval },
+	Callback = function(v) StatsConfig.Interval = v end,
+})
+for _, statName in ipairs({ "Melee", "Defense", "Sword", "Gun", "Blox Fruit" }) do
+	StatsTab:Toggle({
+		Title = statName,
+		Value = StatsConfig.Selected[statName],
+		Callback = function(v) StatsConfig.Selected[statName] = v end,
+	})
+end
+
+-- Tab Shop
+local function buyAbility(abilityName)
+	pcall(function()
+		local args = { "Buy", abilityName }
+		ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("AbilityTeacherRequest"):InvokeServer(unpack(args))
+	end)
+end
+
+ShopTab:Button({ Title = "Buy Buso", Callback = function() buyAbility("Buso") end })
+ShopTab:Button({
+	Title = "Buy Ken",
+	Callback = function()
+		pcall(function()
+			local args = { "KenTalk", "Start" }
+			ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("COMMMMMM"):InvokeServer(unpack(args))
+		end)
+	end,
+})
+ShopTab:Button({ Title = "Buy Geppo", Callback = function() buyAbility("Geppo") end })
+ShopTab:Button({ Title = "Buy FlashStep", Callback = function() buyAbility("FlashStep") end })
+
+local MeleeList = { "Black Leg", "Water Kung Fu", "Electric" }
+ShopTab:Dropdown({ Title = "Select Melee", Values = MeleeList, Value = ShopConfig.SelectedMelee, Callback = function(v) ShopConfig.SelectedMelee = v end })
+ShopTab:Button({ Title = "Buy Selected Melee", Callback = function() if ShopConfig.SelectedMelee then buyMelee(ShopConfig.SelectedMelee) end end })
+ShopTab:Toggle({ Title = "Auto Buy Melee", Value = ShopConfig.AutoBuyMelee, Callback = function(v) ShopConfig.AutoBuyMelee = v end })
+
+local ShopCatalog = {
+	{ Name = "Cutlass", Label = "Cutlass ($1,000)" },
+	{ Name = "Katana", Label = "Katana ($1,000)" },
+	{ Name = "Slingshot", Label = "Slingshot ($5,000)" },
+	{ Name = "Musket", Label = "Musket ($8,000)" },
+	{ Name = "Flintlock", Label = "Flintlock ($10,500)" },
+	{ Name = "Dual Katana", Label = "Dual Katana ($12,000)" },
+	{ Name = "Iron Mace", Label = "Iron Mace ($25,000)" },
+	{ Name = "Refined Slingshot", Label = "Refined Slingshot ($30,000)" },
+	{ Name = "Black Cape", Label = "Black Cape ($50,000 - Lv.50+)" },
+	{ Name = "Triple Katana", Label = "Triple Katana ($60,000)" },
+	{ Name = "Refined Flintlock", Label = "Refined Flintlock ($65,000)" },
+	{ Name = "Cannon", Label = "Cannon ($100,000)" },
+	{ Name = "Pipe", Label = "Pipe ($100,000)" },
+	{ Name = "Swordsman Hat", Label = "Swordsman Hat ($150,000 - Sword 100+)" },
+	{ Name = "Dual-Headed Blade", Label = "Dual-Headed Blade ($400,000)" },
+	{ Name = "Tomoe Ring", Label = "Tomoe Ring ($500,000 - Melee 200+)" },
+	{ Name = "Soul Cane", Label = "Soul Cane ($750,000)" },
+	{ Name = "Bisento", Label = "Bisento ($1,200,000 - Lv.250+)" },
+	{ Name = "Dark Blade", Label = "Dark Blade (Robux / Special)" },
+}
+local LabelToShopItem, ShopLabels = {}, {}
+for _, item in ipairs(ShopCatalog) do
+	LabelToShopItem[item.Label] = item.Name
+	table.insert(ShopLabels, item.Label)
+end
+local SelectedShopItem = ShopCatalog[1].Name
+
+local function buyShopItem(itemName)
+	local remotes = ReplicatedStorage:FindFirstChild("Remotes")
+	if not remotes then return end
+	for _, remoteName in ipairs({ "WeaponShopRequest", "ShopRequest", "SwordDealerRequest", "WeaponDealerRequest", "CommF_" }) do
+		local rem = remotes:FindFirstChild(remoteName)
+		if rem then
+			if rem:IsA("RemoteFunction") then
+				pcall(function() rem:InvokeServer("Buy", itemName) end)
+				pcall(function() rem:InvokeServer("BuyItem", itemName) end)
+			elseif rem:IsA("RemoteEvent") then
+				pcall(function() rem:FireServer("Buy", itemName) end)
+			end
+		end
+	end
+end
+
+ShopTab:Dropdown({ Title = "Select Weapon / Item", Values = ShopLabels, Value = ShopLabels[1], Callback = function(v) SelectedShopItem = LabelToShopItem[v] or v end })
+ShopTab:Button({ Title = "Buy Selected Item", Callback = function() if SelectedShopItem then buyShopItem(SelectedShopItem) end end })
+
+-- Tab Fruit
+FruitTab:Toggle({ Title = "Auto Random Fruit", Value = FruitConfig.AutoRandomFruit, Callback = function(v) FruitConfig.AutoRandomFruit = v end })
+FruitTab:Button({ Title = "Random Fruit Now", Callback = function() randomFruitOnce() end })
+FruitTab:Toggle({ Title = "Auto Bring Fruit", Value = FruitConfig.AutoBringFruit, Callback = function(v) FruitConfig.AutoBringFruit = v end })
+
+-- Tab Teleport (Island + NPC in workspace.NPCs, không có Refresh NPCs)
+local initialIslands = getIslandList()
+TeleportConfig.SelectedIsland = initialIslands[1]
+
+TeleportTab:Dropdown({
+	Title = "Select Island",
+	Values = initialIslands,
+	Value = TeleportConfig.SelectedIsland,
+	Callback = function(v) TeleportConfig.SelectedIsland = v end,
+})
+
+TeleportTab:Button({
+	Title = "Teleport to Island",
+	Callback = function()
+		local mapFolder = workspace:FindFirstChild("Map")
+		local island = mapFolder and TeleportConfig.SelectedIsland and mapFolder:FindFirstChild(TeleportConfig.SelectedIsland)
+		local part = getAnchorPart(island)
+		if part then
+			safeTeleportToCFrame(part.CFrame * CFrame.new(0, 6, 0))
+			setStatus("TP: " .. tostring(island.Name))
+		end
+	end,
+})
+
+local initialNpcs = getNpcList()
+TeleportConfig.SelectedNpc = initialNpcs[1]
+
+TeleportTab:Dropdown({
+	Title = "Select NPC",
+	Values = initialNpcs,
+	Value = TeleportConfig.SelectedNpc,
+	Callback = function(v) TeleportConfig.SelectedNpc = v end,
+})
+
+TeleportTab:Button({
+	Title = "Teleport to NPC",
+	Callback = function()
+		local npcName = TeleportConfig.SelectedNpc
+		local npc = findNpcModel(npcName)
+		local part = npc and (npc:FindFirstChild("HumanoidRootPart") or npc:FindFirstChild("Head") or getAnchorPart(npc))
+		if part then
+			safeTeleportToCFrame(part.CFrame * CFrame.new(0, 0, -4))
+			setStatus("TP NPC: " .. tostring(npc.Name))
+		else
+			setStatus("NPC not loaded: " .. tostring(npcName))
+		end
+	end,
+})
+
+-- Tab ESP
+EspTab:Toggle({ Title = "ESP Player", Value = EspConfig.Player, Callback = function(v) EspConfig.Player = v if not v then clearEspCategory("Player") end end })
+EspTab:Toggle({ Title = "ESP Island", Value = EspConfig.Island, Callback = function(v) EspConfig.Island = v if not v then clearEspCategory("Island") end end })
+EspTab:Toggle({ Title = "ESP Chest", Value = EspConfig.Chest, Callback = function(v) EspConfig.Chest = v if not v then clearEspCategory("Chest") end end })
+EspTab:Toggle({ Title = "ESP Fruits", Value = EspConfig.Fruits, Callback = function(v) EspConfig.Fruits = v if not v then clearEspCategory("Fruits") end end })
+
+-- Tab PvP
+local initialPlayers = getPlayerNames()
+PvpConfig.SelectedPlayer = initialPlayers[1]
+
+local PlayerDropdown = PvpTab:Dropdown({
+	Title = "Select Player",
+	Values = initialPlayers,
+	Value = PvpConfig.SelectedPlayer,
+	Callback = function(v) PvpConfig.SelectedPlayer = v end,
+})
+
+PvpTab:Button({
+	Title = "Refresh Players",
+	Callback = function()
+		local updated = getPlayerNames()
+		if PlayerDropdown.Refresh then PlayerDropdown:Refresh(updated) end
+		if not table.find(updated, PvpConfig.SelectedPlayer) then
+			PvpConfig.SelectedPlayer = updated[1]
+			if PlayerDropdown.Select then PlayerDropdown:Select(updated[1]) end
+		end
+	end,
+})
+
+PvpTab:Toggle({ Title = "Spectate Player", Value = PvpConfig.Spectate, Callback = function(v) PvpConfig.Spectate = v end })
+PvpTab:Toggle({
+	Title = "TP to Player",
+	Value = PvpConfig.TpToPlayer,
+	Callback = function(v)
+		PvpConfig.TpToPlayer = v
+		if not v and not isAnyFarmActive() and not FarmConfig.MobAura then setStatus("Idle") end
+	end,
+})
+PvpTab:Toggle({ Title = "Aimbot Skill", Value = PvpConfig.AimbotSkill, Callback = function(v) PvpConfig.AimbotSkill = v end })
+PvpTab:Toggle({ Title = "Aimbot Gun", Value = PvpConfig.AimbotGun, Callback = function(v) PvpConfig.AimbotGun = v end })
+
+-- Tab Setting
+SettingTab:Slider({ Title = "Farm Height", Step = 1, Value = { Min = 2, Max = 18, Default = FarmConfig.FarmHeight }, Callback = function(v) FarmConfig.FarmHeight = v end })
+SettingTab:Slider({ Title = "Mob Aura Range", Step = 5, Value = { Min = 10, Max = 80, Default = FarmConfig.MobAuraRange }, Callback = function(v) FarmConfig.MobAuraRange = v end })
+SettingTab:Toggle({ Title = "Fast Attack", Value = FarmConfig.FastAttack, Callback = function(v) FarmConfig.FastAttack = v end })
+SettingTab:Slider({ Title = "Fast Attack Delay (s)", Step = 0.01, Value = { Min = 0.05, Max = 1.0, Default = FarmConfig.AttackInterval }, Callback = function(v) FarmConfig.AttackInterval = v end })
+SettingTab:Toggle({ Title = "Bring Mob", Value = FarmConfig.BringMob, Callback = function(v) FarmConfig.BringMob = v resetBringState() end })
+SettingTab:Toggle({ Title = "Auto Buso", Value = FarmConfig.AutoBuso, Callback = function(v) FarmConfig.AutoBuso = v end })
+SettingTab:Toggle({ Title = "No Fog", Value = SettingConfig.NoFog, Callback = function(v) SettingConfig.NoFog = v applyNoFog(v) end })
+SettingTab:Toggle({
+	Title = "WalkSpeed",
+	Value = SettingConfig.WalkSpeedEnabled,
+	Callback = function(v)
+		SettingConfig.WalkSpeedEnabled = v
+		if not v then
+			local hum = LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+			if hum then hum.WalkSpeed = 16 end
+		end
+	end,
+})
+SettingTab:Slider({ Title = "WalkSpeed Value", Step = 1, Value = { Min = 16, Max = 250, Default = SettingConfig.WalkSpeed }, Callback = function(v) SettingConfig.WalkSpeed = v end })
+SettingTab:Toggle({ Title = "Noclip", Value = SettingConfig.Noclip, Callback = function(v) SettingConfig.Noclip = v end })
+SettingTab:Toggle({
+	Title = "Fly",
+	Value = SettingConfig.Fly,
+	Callback = function(v)
+		SettingConfig.Fly = v
+		if not v then
+			local hrp = LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("HumanoidRootPart")
+			removeFlyForces(hrp)
+		end
+	end,
+})
+SettingTab:Slider({ Title = "Fly Speed", Step = 5, Value = { Min = 20, Max = 250, Default = SettingConfig.FlySpeed }, Callback = function(v) SettingConfig.FlySpeed = v end })
